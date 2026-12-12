@@ -1,0 +1,6 @@
+import type {ReactNode} from 'react';
+import {FormulaFieldDisplay} from './FormulaFieldDisplay';
+export function DifferentialIntegralField({values,units,onChange,onEdit,prefix,corner,caption}:{values:string[];units:string[];onChange:(index:number,value:string)=>void;onEdit:(input:HTMLInputElement)=>void;prefix:ReactNode;corner:ReactNode;caption?:ReactNode}){
+ return <div className="corner-math-field differential-integral-field"><div className="input-corner-header">{caption??<span className="input-corner-caption">被积表达式</span>}{corner}</div><div className="corner-formula-line">{prefix}<div className="differential-fields">{units.map((unit,i)=><div key={unit} className="differential-term"><span className="math differential-plus" aria-hidden="true">{i>0?'+':''}</span><FormulaFieldDisplay value={values[i]} keepNotation><input inputMode="none" className="math" aria-label={`${unit} 系数 ${['P','Q','R'][i]}`} placeholder={['P','Q','R'][i]} value={values[i]} onChange={e=>onChange(i,e.target.value)} onClick={e=>onEdit(e.currentTarget)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();onEdit(e.currentTarget);}}} autoComplete="off" spellCheck={false}/></FormulaFieldDisplay><span className="math differential-unit">{unit}</span></div>)}</div></div></div>;
+}
+

@@ -1,0 +1,4 @@
+import { initialWorkspace,emptyPage,parseProject,recoverProjects,type Workspace } from './model';
+export const storageKey='mathspace.projects.v1';
+export function loadWorkspaceCollection(){let raw:string|null=null;const fallback=[{...structuredClone(initialWorkspace),...emptyPage()}];try{raw=localStorage.getItem(storageKey);if(!raw)return {projects:fallback,warning:'',protected:false};const r=recoverProjects(raw);if(r.invalid)localStorage.setItem(storageKey+'.recovery',raw);return {projects:r.projects.length?r.projects:fallback,warning:r.invalid?`已跳过 ${r.invalid} 条损坏项目，原始数据已备份`:'',protected:false};}catch{let protectedStorage=false;try{if(raw)localStorage.setItem(storageKey+'.recovery',raw);}catch{protectedStorage=true;}return {projects:fallback,warning:'项目读取失败，原始内容已保留',protected:protectedStorage};}}
+export function validatedWorkspace(w:Workspace){return parseProject(JSON.stringify(w));}

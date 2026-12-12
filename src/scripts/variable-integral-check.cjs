@@ -1,0 +1,87 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const {chooseModule}=require('./module-navigation.cjs');
+
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge'});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  page.setDefaultTimeout(6500);
+  await page.goto('http://localhost:5173/?preview=1');
+  await chooseModule(page,'微积分');
+  const root=page.getByRole('region',{name:'微积分工作区'});
+  const field=name=>root.getByRole('textbox',{name,exact:true});
+  const button=name=>root.getByRole('button',{name,exact:true});
+  const choose=async operation=>{
+   await root.getByRole('combobox',{name:'选择运算'}).click();
+   await root.getByRole('option',{name:operation,exact:true}).click();
+  };
+  await choose('定积分');
+  await field('原始函数').fill('t');
+  await field('积分变量').fill('t');
+  await field('上限').tap();
+  const upperEditor=root.getByRole('group',{name:'上限',exact:true});
+  await upperEditor.waitFor();
+  const upperBox=await upperEditor.boundingBox();
+  assert(upperBox.width<=116&&upperBox.height<=35);
+  assert.equal(await button('y').count(),0);
+  assert.equal(await button('t').count(),0);
+  const keys=root.locator('.calculus-keyboard .numeric-standard > button');
+  assert.deepEqual(await keys.allTextContents().then(labels=>labels.slice(0,4)),['x','+∞','−∞','e']);
+  const symbols=await button('π').boundingBox(),zero=await button('0').boundingBox();
+  assert(symbols.x<zero.x&&Math.abs(symbols.y-zero.y)<1);
+  await button('+∞').tap();
+  assert.equal(await upperEditor.getByRole('textbox').inputValue(),'+∞');
+  await upperEditor.getByRole('textbox').fill('');
+  await button('x 平方').tap();
+  await button('完成上限输入').tap();
+  assert.equal(await field('上限').inputValue(),'(x)^(2)');
+  await field('下限').tap();
+  const lowerEditor=root.getByRole('group',{name:'下限',exact:true});
+  await lowerEditor.waitFor();
+  await button('−∞').tap();
+  assert.equal(await lowerEditor.getByRole('textbox').inputValue(),'−∞');
+  await lowerEditor.getByRole('textbox').fill('0');
+  const positions=await Promise.all([lowerEditor.boundingBox(),root.locator('.calculus-keyboard').boundingBox()]);
+  assert(positions[0].y+positions[0].height<=positions[1].y+2,'the limit editor stays above the keyboard');
+  await button('完成下限输入').tap();
+  await button('计算定积分').click();
+  const result=root.getByLabel('微积分计算结果',{exact:true});
+  await result.getByText(/F\(x\)/).waitFor();
+  assert.equal(await result.locator('sup').innerText(),'4');
+  assert.deepEqual(await result.locator('.formula-fraction>span').allTextContents(),['1','2']);
+  assert.equal(await root.getByRole('spinbutton',{name:'参数 x',exact:true}).count(),0);
+  await button('区间调节').click();
+  assert(await root.getByRole('slider',{name:'上限滑动条',exact:true}).isDisabled());
+  const lowerSlider=root.getByRole('slider',{name:'下限滑动条',exact:true});
+  await lowerSlider.fill('1');
+  assert.equal(await field('上限').inputValue(),'(x)^(2)');
+  await page.waitForFunction(()=>document.querySelector('[aria-label="微积分计算结果"]')?.textContent.includes('−'));
+  await root.getByRole('switch',{name:'显示图像'}).click();
+  await root.locator('[data-calculus-graph-dimension="2"]').waitFor();
+  await choose('二重积分');
+  await field('内层上限').tap();
+  await root.getByRole('group',{name:'内层上限',exact:true}).waitFor();
+  await button('完成内层上限输入').tap();
+  await choose('定积分');
+  await page.setViewportSize({width:844,height:390});
+  await field('上限').tap();
+  await upperEditor.waitFor();
+  assert((await upperEditor.boundingBox()).width<=116);
+  await button('完成上限输入').tap();
+  await field('上限').fill('2');
+  await field('下限').fill('0');
+  await button('计算定积分').click();
+  await page.waitForFunction(()=>document.querySelector('[aria-label="微积分计算结果"]')?.textContent.trim()==='2');
+  assert(!(await root.getByRole('slider',{name:'上限滑动条',exact:true}).isDisabled()));
+  await field('原始函数').fill('exp(-t^2)');
+  for(const [name,key] of [['上限','+∞'],['下限','−∞']]){
+   await field(name).tap();
+   await button(key).tap();
+   await button(`完成${name}输入`).tap();
+  }
+  await button('计算定积分').click();
+  await page.waitForFunction(()=>Math.abs(Number(document.querySelector('[aria-label="微积分计算结果"]')?.textContent)-Math.sqrt(Math.PI))<1e-8);
+  console.log('PASS compact bounds editor in both orientations, infinity keys and improper integral, symbolic/numeric bounds, sliders and iterated limits');
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exit(1);});

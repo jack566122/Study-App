@@ -1,0 +1,315 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const {chooseModule}=require('./module-navigation.cjs');
+
+(async()=>{
+ const browser=await chromium.launch({headless:true,channel:'msedge'});
+ try{
+  const page=await browser.newPage({viewport:{width:1050,height:780},hasTouch:true});
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.setDefaultTimeout(6000);
+  await page.goto('http://localhost:5173/?preview=1');
+  await chooseModule(page,'几何与向量');
+  const root=page.getByRole('region',{name:'几何与向量工作区'}),scene=root.getByRole('region',{name:'几何画布'});
+  const canvas=scene.locator('svg').first(),rows=root.locator('.geometry-object-row');
+  const button=name=>root.getByRole('button',{name,exact:true});
+  const field=name=>root.getByRole('textbox',{name,exact:true});
+  const inspector=scene.getByRole('region',{name:'画布图形编辑'});
+  const labels=scene.getByRole('group',{name:'图形参数'});
+  const measurement=key=>labels.locator(`[data-measurement="${key}"]`);
+  const measure=key=>measurement(key).getAttribute('data-value');
+  const handle=scene.locator('.geometry-sketch-handle[data-geometry-handle="move"]');
+  const sketchCenterPosition=()=>handle.getAttribute('transform');
+  async function setCenter(value){
+   const rect=await handle.boundingBox();
+   await page.touchscreen.tap(rect.x+rect.width/2,rect.y+rect.height/2);
+   const dock=root.locator('.analysis-keyboard');
+   await dock.locator('.structured-formula input').fill(value);
+   await dock.getByRole('button',{name:'完成输入',exact:true}).click();
+  }
+  async function precision(key,value,keyboard=false){
+   const label=await measurement(key).getAttribute('aria-label');
+   await measurement(key).click();
+   const input=field(label);
+   if(keyboard){
+    await labels.getByRole('button',{name:'数学键盘',exact:true}).click();
+    const dock=root.locator('.analysis-keyboard');
+    await dock.locator('.structured-formula input').fill(value);
+    await dock.getByRole('button',{name:'完成输入',exact:true}).click();
+   }else await input.fill(value);
+   assert.notEqual(await input.getAttribute('aria-invalid'),'true');
+   await input.press('Enter');
+  }
+  async function choose(label,value){if(label==='构造工具')return require('./geometry-tool-picker.cjs').chooseGeometryTool(page,root,value);
+   await page.getByRole('combobox',{name:label,exact:true}).click();
+   await page.getByRole('option',{name:value,exact:true}).click();
+  }
+  const screen=point=>canvas.evaluate((svg,[x,y])=>{
+   const hit=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());
+   return [hit.x,hit.y];
+  },point);
+  const tap=async point=>page.touchscreen.tap(...await screen(point));
+  const move=async point=>page.mouse.move(...await screen(point));
+  async function stroke(coords,touch=false){
+   const points=await Promise.all(coords.map(screen));
+   if(touch){
+    const cdp=await page.context().newCDPSession(page);
+    const event=(type,[x,y])=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+    await event('touchStart',points[0]);
+    for(const point of points.slice(1))await event('touchMove',point);
+    await event('touchEnd',points.at(-1));
+   }else{
+    await page.mouse.move(...points[0]);await page.mouse.down();
+    for(const point of points.slice(1))await page.mouse.move(...point);
+    await page.mouse.up();
+   }
+  }
+  const loop=point=>Array.from({length:65},(_,i)=>point(i*Math.PI/32));
+  function ellipse(cx,cy,rx,ry,angle=0,touch=false){
+   return stroke(loop(t=>{
+    const x=rx*Math.cos(t),y=ry*Math.sin(t);
+    return [cx+x*Math.cos(angle)-y*Math.sin(angle),cy+x*Math.sin(angle)+y*Math.cos(angle)];
+   }),touch);
+  }
+
+  await button('快速构造').click();await tap([20,-40]);
+  await button('选择点 1').waitFor();
+  await choose('构造工具','线段');
+  await move([20,-40]);assert.equal(await scene.locator('[data-snap-label="点 1"]').count(),1);
+  await tap([20,-40]);await move([80,-40]);
+  const guide=scene.locator('[data-construction-preview]');
+  await guide.waitFor({state:'attached'});
+  assert.match(await guide.getAttribute('d'),/^M20,-40 L80,-40/);
+  await tap([80,-40]);await button('选择线段 2').waitFor();
+  await button('退出绘图').click();
+  await button('选择点 1').click();await button('平移对象').click();
+  await field('Δx').fill('1');await button('应用平移').click();
+  const segment=scene.getByRole('button',{name:'在图像中选择线段 2'});
+  assert.match(await segment.locator('path').first().getAttribute('d'),/^M40\.000,-40\.000 L80\.000,-40\.000/);
+  await button('选择线段 2').click();await button('修改参数').click();
+  assert.equal(await field('起点 A').inputValue(),'(2, 2)');
+  await button('取消编辑').click();
+
+  await button('精确识别').click();
+  await ellipse(0,35,52,22,.34);
+  const ghost=scene.locator('[data-sketch-preview]');
+  await ghost.waitFor();
+  await inspector.getByRole('button',{name:'确认添加',exact:true}).waitFor({timeout:2500});
+  assert.equal(await rows.count(),2,'sketch remains uncommitted');
+  assert(Math.abs(Number(await measure('radius'))-2.6)<.12);
+  const previous=await sketchCenterPosition();
+  const rect=await handle.boundingBox(),x=rect.x+rect.width/2,y=rect.y+rect.height/2;
+  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+36,y-17,{steps:5});await page.mouse.up();
+  assert.notEqual(await sketchCenterPosition(),previous,'dragging moves the preview center');
+  const pathBefore=await ghost.getAttribute('d');
+  await precision('rotation','35');
+  assert.notEqual(await ghost.getAttribute('d'),pathBefore);
+  if(process.env.MATHSPACE_DRAWING_SCREENSHOT)await page.screenshot({path:'artifacts/geometry-drawing-preview.png'});
+  await button('确认添加').click();await button('选择椭圆 3').waitFor();
+  await button('选择椭圆 3').click();await button('修改参数').click();
+  assert.equal(await measure('rotation'),'35');
+  await button('取消编辑').click();
+
+  await page.setViewportSize({width:390,height:844});
+  await button('精确识别').click();await ellipse(0,6,36,36,0,true);
+  await ghost.waitFor();
+  await setCenter('(1, 2)');
+  const radius=Number(await measure('radius'));
+  await precision('radius',String(radius*2),true);
+  assert(Math.abs(Number(await measure('radius'))-radius*2)<.00001);
+  await choose('识别候选','椭圆');
+  assert.equal(await sketchCenterPosition(),'translate(20,-40)');
+  assert(Math.abs(Number(await measure('height'))-radius*2)<.1);
+  await choose('识别候选','圆形');
+  assert(Math.abs(Number(await measure('radius'))-radius*2)<.00001);
+  assert.equal(await sketchCenterPosition(),'translate(20,-40)');
+  await button('取消预览').click();assert.equal(await rows.count(),3);
+
+  const corners=[[-33,-29],[33,-25.4],[29,31.6],[-36.6,33]];
+  await stroke(corners.flatMap(([x,y],i)=>{
+   const [u,v]=corners[(i+1)%corners.length],dx=u-x,dy=v-y;
+   return Array.from({length:14},(_,j)=>{
+    const t=j/13*(i===3?.39:1),bow=.079*Math.sin(Math.PI*t);
+    return [x+dx*t-dy*bow,y+dy*t+dx*bow];
+   });
+  }),true);
+  await root.getByRole('heading',{name:'识别预览 · 正方形'}).waitFor();
+  await setCenter('(2, 1)');
+  await precision('length:0','4');
+  await choose('识别候选','矩形');
+  assert.equal(await sketchCenterPosition(),'translate(40,-20)');
+  assert(Math.abs(Number(await measure('length:0'))*Number(await measure('length:1'))-16)<.3);
+  assert.equal(await labels.locator('[data-measurement="area"],[data-measurement="perimeter"]').count(),0);
+  await inspector.getByRole('button',{name:/^显示对称轴/}).click();
+  await inspector.getByRole('button',{name:'隐藏对称轴',exact:true}).waitFor();
+  await button('取消预览').click();assert.equal(await rows.count(),3);
+  await button('退出绘图').click();
+
+  await page.setViewportSize({width:1050,height:780});
+  await choose('选择维度','3D');
+  const spatialAxes=scene.locator('.spatial-axes');
+  assert.deepEqual(await spatialAxes.locator('.spatial-axis-name').allTextContents(),['X','Y','Z']);
+  await spatialAxes.locator('[data-world-axis="X"] .spatial-axis-line').waitFor({state:'attached'});
+  await page.waitForFunction(()=>document.querySelector('.geometry-scene .spatial-axes').dataset.axisExtent);
+  assert.equal(await scene.locator('[data-geometry-grid],.geometry-drawing-plane').count(),0);
+  const project3d=points=>canvas.evaluate(async(svg,points)=>{
+   const {createOrbitCamera}=await import('/src/cameraRig.ts');
+   const {width,height}=svg.viewBox.baseVal,camera=createOrbitCamera();
+   camera.aspect=width/height;camera.updateProjectionMatrix();camera.updateMatrixWorld();
+   return points.map(point=>{const p=camera.position.clone().set(...point).project(camera);return [p.x*width/2,-p.y*height/2];});
+  },points);
+  await button('快速构造').click();await choose('构造工具','点');
+  await tap([0,0]);assert.equal(await rows.count(),0,'a plane is required before 3D construction');
+  await choose('构造平面','XZ 平面');
+  await scene.locator('.geometry-drawing-plane').waitFor();
+  await tap((await project3d([[2,0,1]]))[0]);
+  await button('选择空间点 4').waitFor();
+  const position=(await button('选择空间点 4').innerText()).match(/\(([-\d.]+),\s*([-\d.]+)\)/);
+  assert(position&&Math.abs(Number(position[1])-2)<.05&&Math.abs(Number(position[2])-1)<.05);
+  await button('撤销构造').click();assert.equal(await rows.count(),0);
+  await button('退出绘图').click();
+  await button('添加几何对象').click();await button('平面').click();
+  await field('位置').fill('(0, 0, 2)');await button('完成添加').click();
+  await button('精确识别').click();await choose('构造平面','平面 5');
+  await stroke(await project3d(loop(t=>[2*Math.cos(t),2*Math.sin(t),2])));
+  await ghost.waitFor();
+  assert(Math.abs(Number(await measure('radius'))-2)<.1);
+  await button('确认添加').click();await button('选择空间圆形 6').waitFor();
+  await button('退出绘图').click();
+  assert.equal(await button('选择 Z 轴').count(),0);
+  await button('平移视图').click();
+  await move([0,-90]);await page.mouse.down();await move([65,-65]);await page.mouse.up();
+  await page.waitForFunction(()=>document.querySelector('svg[data-geometry-view-center]').getAttribute('data-geometry-view-center')!=='0,0');
+
+  await choose('选择维度','2D');
+  await scene.locator('[data-geometry-grid]').waitFor();
+  await page.setViewportSize({width:390,height:844});
+  await button('精确识别').click();
+  await stroke(loop(t=>[42*Math.cos(t/4),-42*Math.sin(t/4)]),true);
+  await ghost.waitFor();
+  assert.match(await ghost.getAttribute('d'),/^M[^A]+ A/,'a touch-drawn quarter circle renders an open SVG arc');
+  assert.equal(await ghost.evaluate(el=>getComputedStyle(el).fill),'none');
+  assert(Math.abs(Number(await measure('radius'))-2.1)<.25);
+  assert.equal(await measure('direction'),'逆时针');
+  const firstArc=await ghost.getAttribute('d');
+  await measurement('direction').click();
+  await choose('弧线方向','顺时针');
+  assert.notEqual(await ghost.getAttribute('d'),firstArc);
+  await precision('startAngle','20');
+  await precision('endAngle','100');
+  await button('确认添加').click();await button('选择圆弧 7').waitFor();
+  await button('选择圆弧 7').click();await button('修改参数').click();
+  assert.equal(await measure('startAngle'),'20');
+  assert.equal(await measure('endAngle'),'100');
+  assert.equal(await measure('direction'),'顺时针');
+  await button('取消编辑').click();
+  const scale=()=>canvas.getAttribute('data-geometry-axis-scale').then(value=>value.split(',').map(Number));
+  const center=()=>canvas.getAttribute('data-geometry-view-center').then(value=>value.split(',').map(Number));
+  const waitScale=(x,y)=>page.waitForFunction(([x,y])=>{
+   const [sx,sy]=document.querySelector('svg[data-geometry-axis-scale]').getAttribute('data-geometry-axis-scale').split(',').map(Number);
+   return Math.abs(sx-x)<1e-5&&Math.abs(sy-y)<1e-5;
+  },[x,y]);
+  for(const name of ['放大','缩小','选择 X 轴','选择 Y 轴'])assert.equal(await button(name).count(),0);
+  await move([0,-30]);await page.mouse.down();await move([56,5]);await page.mouse.up();
+  await page.waitForFunction(()=>document.querySelector('svg[data-geometry-view-center]').getAttribute('data-geometry-view-center')!=='0,0');
+  assert((await center())[0]<0);
+  const viewScale=await scale(),viewCenter=await center(),openHeight=(await canvas.boundingBox()).height;
+  await button('收起几何工作区').click();
+  await page.waitForFunction(height=>document.querySelector('svg[data-geometry-view-center]').getBoundingClientRect().height>height+50,openHeight);
+  assert.equal(await button('添加几何对象').isVisible(),false);
+  assert.deepEqual(await center(),viewCenter);
+  const box=await canvas.boundingBox(),viewBox=await canvas.getAttribute('viewBox');
+  const [vx,vy,w,h]=viewBox.split(' ').map(Number);
+  assert.equal(box.y,0);
+  assert(Math.abs(h-box.height)<1&&Math.abs(w-box.width)<1);
+  assert((await canvas.locator('[data-geometry-grid]').getAttribute('d')).includes(` ${vy}V${-vy}`),'the visible grid reaches the top');
+  const cdp=await page.context().newCDPSession(page),cx=box.x+box.width/2,cy=box.y+box.height/2;
+  const dispatch=(type,points)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points.map(([x,y,id])=>({x,y,id}))});
+  await dispatch('touchStart',[[cx-25,cy,0],[cx+25,cy,1]]);
+  await dispatch('touchMove',[[cx-44,cy+30,0],[cx+56,cy+30,1]]);
+  await dispatch('touchEnd',[]);
+  await waitScale(viewScale[0]*2,viewScale[1]*2);
+  assert.notDeepEqual(await center(),viewCenter,'pinch midpoint also pans');
+  const afterPinch=await center();
+  await dispatch('touchStart',[[cx,cy,2]]);
+  await dispatch('touchMove',[[cx+40,cy+22,2]]);
+  await dispatch('touchEnd',[]);
+  await page.waitForFunction(before=>document.querySelector('svg[data-geometry-view-center]').getAttribute('data-geometry-view-center')!==before,afterPinch.join(','));
+  await button('展开几何工作区').click();
+  const [worldX,worldY]=await center(),[sx,sy]=await scale();
+  const targetX=Math.round(worldX+1),targetY=Math.round(worldY-1);
+  await button('快速构造').click();await choose('构造工具','点');
+  await tap([(targetX-worldX)*sx,(worldY-targetY)*sy]);
+  await button('选择点 8').waitFor();
+  assert((await button('选择点 8').innerText()).includes(`(${targetX}, ${targetY})`));
+  await button('退出绘图').click();await button('恢复几何视图').click();
+  await waitScale(20,20);assert.deepEqual(await center(),[0,0]);
+  await page.setViewportSize({width:844,height:390});
+  const wideCanvas=await canvas.boundingBox();
+  await button('收起几何工作区').click();
+  await page.waitForFunction(width=>document.querySelector('svg[data-geometry-view-center]').getBoundingClientRect().width>width+100,wideCanvas.width);
+  assert.equal((await canvas.boundingBox()).y,0);
+  await button('展开几何工作区').click();
+  await page.setViewportSize({width:390,height:844});
+  const viewTools=scene.getByRole('group',{name:'几何视图控制'});
+  const sketchButton=viewTools.getByRole('button',{name:'精确识别',exact:true});
+  const quickButton=viewTools.getByRole('button',{name:'快速识别',exact:true});
+  await sketchButton.waitFor();
+  await quickButton.waitFor();
+  const faceColor=control=>control.locator('.glass-face').evaluate(async el=>{
+   getComputedStyle(el).backgroundColor;
+   await Promise.all(el.getAnimations().map(animation=>animation.finished));
+   return getComputedStyle(el).backgroundColor;
+  });
+  const normal=await faceColor(quickButton);
+  await quickButton.click();
+  assert.equal(await quickButton.getAttribute('aria-pressed'),'true');
+  assert.notEqual(await faceColor(quickButton),normal);
+  await quickButton.click();
+  assert.equal(await quickButton.getAttribute('aria-pressed'),'false');
+  assert.equal(await faceColor(quickButton),normal);
+  assert.equal(await button('退出绘图').count(),0);
+  await button('连接').click();
+  await scene.getByRole('group',{name:'选点连接'}).waitFor();
+  await button('精确识别').click();
+  assert.equal(await button('连接').getAttribute('aria-pressed'),'false');
+  assert.equal(await sketchButton.getAttribute('aria-pressed'),'true');
+  assert.notEqual(await faceColor(sketchButton),normal);
+  await quickButton.click();
+  assert.equal(await sketchButton.getAttribute('aria-pressed'),'false');
+  assert.equal(await faceColor(sketchButton),normal);
+  assert.equal(await quickButton.getAttribute('aria-pressed'),'true');
+  await button('快速构造').click();
+  assert.equal(await quickButton.getAttribute('aria-pressed'),'false');
+  await choose('构造工具','等边三角形');
+  await tap([-40,120]);await move([40,120]);
+  await guide.waitFor({state:'attached'});
+  assert.match(await guide.getAttribute('d'),/^M-40,120 L40,120 L0,50\.71.* Z$/);
+  await tap([40,120]);
+  const triangle=root.getByRole('button',{name:/^选择等边三角形 /});await triangle.waitFor();
+  await button('退出绘图').click();await triangle.click();await button('修改参数').click();
+  assert.equal(await field('底边端点 A').inputValue(),'(-2, -6)');
+  assert.equal(await field('底边端点 B').inputValue(),'(2, -6)');
+  await button('取消编辑').click();
+  const beforeQuick=await rows.count();
+  await button('快速识别').click();
+  await ellipse(9,-4,54,42,.15,true);
+  const quickCircle=rows.nth(beforeQuick);
+  await quickCircle.getByRole('button',{name:/^选择圆形 /}).waitFor();
+  assert((await quickCircle.innerText()).includes('(0, 0)'));
+  assert.equal(await ghost.count(),0);
+  assert.equal(await button('确认添加').count(),0);
+  await ellipse(-72,57,48,18,0,true);
+  await rows.nth(beforeQuick+1).getByRole('button',{name:/^选择椭圆 /}).waitFor();
+  await button('撤销构造').click();
+  assert.equal(await rows.count(),beforeQuick+1);
+  await button('精确识别').click();
+  await ellipse(9,-4,54,42,.15,true);
+  await ghost.waitFor();
+  assert.equal(await rows.count(),beforeQuick+1);
+  await inspector.getByRole('button',{name:'确认添加',exact:true}).waitFor();
+  assert.deepEqual(errors,[]);
+  console.log('PASS: gesture zoom, drag/pinch, full-height panel, correct touch construction, and sketch regressions.');
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exit(1);});

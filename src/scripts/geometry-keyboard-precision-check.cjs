@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const {chooseModule}=require('./module-navigation.cjs');
+(async()=>{const browser=await chromium.launch({headless:true,channel:'msedge'});try{
+ const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:5173/?preview=1');await chooseModule(page,'几何与向量');
+ const root=page.getByRole('region',{name:'几何与向量工作区',exact:true}),key=name=>root.locator('.analysis-keyboard').getByRole('button',{name,exact:true});
+ await root.getByRole('button',{name:'添加几何对象',exact:true}).click();await root.getByRole('region',{name:'选择几何对象'}).getByRole('button',{name:'线段',exact:true}).click();
+ async function edit(name,value){await root.locator(`[data-parameter="${name}"] .formula-field-display`).click();await root.getByRole('textbox',{name:'公式槽 主表达式',exact:true}).fill(value);await key('完成输入').click();}
+ await edit('length:0','0.001');await edit('rotation','30');assert.equal(await root.locator('[data-parameter="rotation"]').getAttribute('data-value'),'30');
+ await root.locator('[data-parameter="vertex:0"] .formula-field-display').click();
+ const keys=await root.locator('.numeric-standard>button').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')));
+ assert.equal(keys[27],'全部清空');assert.equal(keys[30],',');assert.equal(keys[31],'0');assert(!keys.includes('x')&&!keys.includes('y'));
+ const right=[4,5,6,7,8,13,14,15,16,17,22,23,24,25,26,31,32,33,34,35];
+ assert.deepEqual(right.map(i=>keys[i]),['7','8','9','×','÷','4','5','6','+','−','1','2','3','=','删除字符','0','.','光标左移','光标右移','完成输入']);
+ await key('全部清空').click();assert.equal(await root.getByRole('textbox',{name:'公式槽 主表达式',exact:true}).inputValue(),'');
+ await key('(').click();await key('1').click();await key(',').click();await key('2').click();
+ assert((await root.getByRole('textbox',{name:'公式槽 主表达式',exact:true}).inputValue()).includes('1,2'));
+ const input=root.getByRole('textbox',{name:'公式槽 主表达式',exact:true});await input.fill('123456789012345678901234567890');
+ const del=await key('删除字符').boundingBox(),cdp=await page.context().newCDPSession(page);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:del.x+del.width/2,y:del.y+del.height/2,id:1}]});
+ await page.waitForTimeout(620);const during=(await input.inputValue()).length;assert(during<29&&during>0,'long press deletes continuously');
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});const released=(await input.inputValue()).length;await page.waitForTimeout(160);assert.equal((await input.inputValue()).length,released,'release stops further deletion');
+ await key('删除字符').click();assert.equal((await input.inputValue()).length,released-1,'a tap still deletes exactly once');
+ await page.screenshot({path:'artifacts/geometry-keyboard-comma-ac.png'});
+ await page.setViewportSize({width:844,height:390});assert.deepEqual(await root.locator('.numeric-standard>button').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label'))),keys);
+ await key('关闭公式编辑器').click();await root.getByRole('button',{name:'取消添加',exact:true}).click();
+ await root.getByRole('button',{name:'添加几何对象',exact:true}).click();await root.getByRole('region',{name:'选择几何对象'}).getByRole('button',{name:'函数 / 方程',exact:true}).click();
+ await root.getByRole('textbox',{name:'函数或方程',exact:true}).click();
+ assert(await key('x').count());assert(await key('y').count());assert.equal(await key('全部清空').count(),0,'equation entry keeps its standard variable keys');
+ assert.deepEqual(errors,[]);console.log('PASS precise 30° inclination, geometry AC/comma placement, unchanged numeric block, comma insertion, touch hold/tap deletion, release cleanup and equation keyboard isolation.');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,38 @@
+.formula-root {
+ position: relative;
+ display: inline-block;
+ vertical-align: baseline;
+ white-space: nowrap;
+ padding: .16em .12em 0 .67em;
+}
+
+.formula-root > .radicand {
+ display: inline-block;
+ min-width: .35em;
+}
+
+/* A single outline joins the hook, shoulder and overbar. The overbar follows
+   the radicand's width while the hook stays proportional to the text size. */
+.formula-root > .radical-sign {
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ background: currentColor;
+ clip-path: polygon(
+  .01em calc(100% - .34em), .155em calc(100% - .43em),
+  .315em calc(100% - .14em), .585em .025em, 100% .025em,
+  100% .09em, .63em .09em, .345em calc(100% - .015em),
+  .285em calc(100% - .015em), .125em calc(100% - .34em), .045em calc(100% - .29em)
+ );
+}
+
+.formula-root > .radical-index {
+ position: absolute;
+ right: calc(100% - .36em);
+ top: .36em;
+ font-size: .55em;
+}
+
+.formula-root:has(> .radical-index) {margin-inline-start: .25em}
+.reference-keys .key-root {font-size: 20px; line-height: 1; vertical-align: middle}
+.reference-keys .key-root > .radicand {display: inline-flex; vertical-align: bottom; padding-block: 2px}

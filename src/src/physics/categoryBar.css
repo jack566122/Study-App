@@ -1,0 +1,41 @@
+.physics-category-bar {
+  --slot-size: var(--el-slot, clamp(34px, calc((100vw - 110px) / 7), 48px));
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--ui-glass-rim);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--ui-surface-elevated) 80%, transparent);
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+.physics-category-bar .physics-category-name {
+  width: 5em;
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  text-align: center;
+  font-weight: 550;
+}
+.physics-category-items {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: calc(6 * var(--slot-size) + 20px);
+}
+.mechanics-palette .physics-category-items { width: calc(5 * var(--slot-size) + 16px); }
+:is(.mechanics-workbench,.el-lab) .physics-category-bar > button {
+  display: grid;
+  place-items: center;
+  width: var(--slot-size);
+  height: var(--slot-size);
+  min-height: 0;
+  padding: 0;
+  border-radius: 10px;
+  touch-action: manipulation;
+}
+@media (max-width: 365px) {
+  .physics-category-bar.el-hotbar { gap: 2px; }
+  .physics-category-bar .physics-category-name { width: 3em; font-size: 11px; line-height: 1.25; }
+}

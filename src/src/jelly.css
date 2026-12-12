@@ -1,0 +1,30 @@
+/* Bubble Jelly: existing components only. No plot decoration or layout overrides. */
+.key-face{display:contents}
+.themed-workspace[data-theme=jelly] :is(.reference-keyboard,.structured-formula,.object-card,.theme-select-popup,.modal){background:var(--ui-keyboard-background);box-shadow:var(--ui-jelly-panel-shadow);border-color:var(--ui-border)}
+.themed-workspace[data-theme=jelly] .reference-keyboard{border-color:#ffffffe0;backdrop-filter:none}
+.themed-workspace[data-theme=jelly] .input-dock{background:var(--ui-panel-background);box-shadow:inset 0 1px 1px #fff,0 -3px 12px #8d70bd0a}
+.themed-workspace[data-theme=jelly] .structured-formula{background:var(--ui-jelly-surface-gradient);box-shadow:inset 0 2px 3px #ffffffed,inset 0 -2px 4px #d7c8ef35,0 3px 8px #7653ad0b;border-color:#e9e0f7}
+.themed-workspace[data-theme=jelly] .structured-formula:focus-within{border-color:#b9a0ff;box-shadow:inset 0 2px 3px #ffffffed,inset 0 -2px 4px #d7c8ef35,0 0 0 2px #9874f815}
+.themed-workspace[data-theme=jelly] .structured-formula input{background:transparent;box-shadow:none}
+.themed-workspace[data-theme=jelly] .reference-keys>button{position:relative;isolation:isolate;overflow:visible;background:transparent!important;border-color:transparent!important;box-shadow:none!important;transform:none!important;transition:none}
+.themed-workspace[data-theme=jelly] .reference-keys>button>.key-face{display:flex;align-items:center;justify-content:center;position:absolute;inset:-1px;border-radius:inherit;border:1px solid #ffffffd1;background:var(--ui-jelly-surface-gradient);box-shadow:var(--ui-jelly-inset-shadow),var(--ui-jelly-outer-shadow);color:var(--ui-text-primary);pointer-events:none;transform:scale(1);transition:transform var(--ui-jelly-release-duration) var(--ui-jelly-release-easing),box-shadow 180ms ease,background 180ms ease}
+.themed-workspace[data-theme=jelly] .reference-keys>button.control-key>.key-face{background:var(--ui-control-background);border-color:#f8f3ff;box-shadow:var(--ui-jelly-inset-shadow),var(--ui-jelly-outer-shadow)}
+.themed-workspace[data-theme=jelly] .reference-keys>button[aria-label=确认函数]>.key-face{background:var(--ui-jelly-accent-gradient);color:#fff;box-shadow:inset 1px 2px 2px #ffffff9c,inset -1px -3px 4px #7852c140,0 3px 7px #8061bb29}
+.themed-workspace[data-theme=jelly] .reference-keys>button:active:not(:disabled)>.key-face{transform:scale(var(--ui-jelly-pressed-scale));background:var(--ui-jelly-pressed-gradient);box-shadow:inset 0 2px 4px #b69bd52b,inset 0 1px 1px #ffffff99,0 1px 2px #5b43970d;transition-duration:var(--ui-jelly-press-duration)}
+.themed-workspace[data-theme=jelly] .reference-keys>button.control-key:active:not(:disabled)>.key-face{background:var(--ui-control-background)}
+.themed-workspace[data-theme=jelly] .reference-keys>button[aria-label=确认函数]:active:not(:disabled)>.key-face{background:var(--ui-jelly-accent-gradient);box-shadow:inset 0 2px 5px #7956b34d,0 1px 2px #8061bb20}
+.themed-workspace[data-theme=jelly] .reference-keys>button:focus-visible{outline:2px solid var(--ui-accent-primary);outline-offset:3px}
+.themed-workspace[data-theme=jelly] .reference-keys>button:disabled>.key-face{box-shadow:inset 0 1px 2px #fff;transform:none}
+@media(hover:hover) and (pointer:fine){.themed-workspace[data-theme=jelly] .reference-keys>button:hover:not(:disabled)>.key-face{border-color:#cdb8f3}}
+.themed-workspace[data-theme=jelly] .reference-tabs.keyboard-tabs button.active{background:var(--ui-jelly-accent-gradient);color:#fff;border-color:#e2d1ff;box-shadow:inset 1px 2px 3px #ffffffa6,inset -1px -2px 3px #7952bd38,0 3px 7px #8061bb22}
+.themed-workspace[data-theme=jelly] button:active:not(:disabled){transform:none;transition-duration:var(--ui-jelly-press-duration)}
+.themed-workspace[data-theme=jelly] :is(.workspace-menu,.top-actions button:last-child,.graph-overlay-actions button,.theme-select-trigger,.add-expression){background:var(--ui-jelly-surface-gradient);box-shadow:var(--ui-jelly-inset-shadow),0 3px 7px #5b43970f;border-color:#eee7f8}
+.themed-workspace[data-theme=jelly] .canvas-tools{background:var(--ui-jelly-surface-gradient);box-shadow:var(--ui-jelly-panel-shadow);backdrop-filter:none}
+.themed-workspace[data-theme=jelly] .canvas-tools button{box-shadow:inset 0 1px 1px #ffffff90}
+.themed-workspace[data-theme=jelly] .object-card{background:var(--ui-jelly-surface-gradient);box-shadow:inset 0 2px 2px #ffffffed,0 2px 6px #5b43970c}
+.themed-workspace[data-theme=jelly] .object-card.selected{border-color:#cbb5f6;box-shadow:inset 0 2px 2px #ffffffed,0 2px 6px #5b43970c}
+.themed-workspace[data-theme=jelly] .color-dot{background-image:radial-gradient(ellipse at 30% 18%,#ffffffa6,transparent 60%);box-shadow:inset 0 1px 1px #ffffffbd,inset 0 -1px 2px #30295133,0 1px 2px #5b439726}
+.themed-workspace[data-theme=jelly] input[type=range]{color-scheme:light}
+.themed-workspace[data-theme=jelly][data-reduced-motion=true] .key-face{transform:none!important}
+@media(prefers-reduced-motion:reduce){.themed-workspace[data-theme=jelly] .key-face{transform:none!important}}
+.themed-workspace[data-theme=jelly] .brand-light{background:linear-gradient(110deg,#aa6af2,#6aacee);background-clip:text;-webkit-text-fill-color:transparent}

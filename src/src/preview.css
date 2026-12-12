@@ -1,0 +1,14 @@
+.preview-shell{height:100dvh;display:flex;flex-direction:column;background:#E9EDF4;overflow:hidden;color:#47536b;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.preview-toolbar{height:46px;flex-shrink:0;background:#F9FAFD;border-bottom:1px solid #E0E5EF;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px}
+.preview-title{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;white-space:nowrap}.preview-title small{font-size:10px;font-weight:400;color:#8b94a7;margin-left:3px}
+.preview-toolbar [role=group]{display:flex;gap:3px;padding:3px;background:#EDEFF6;border-radius:8px}
+.preview-toolbar button{border:1px solid transparent;background:transparent;color:#7d879b;min-height:28px;padding:4px 10px;border-radius:6px;font-size:11px;gap:5px;box-shadow:none}
+.preview-toolbar button[aria-pressed=true]{background:#fff;border-color:#E1E5F0;color:#5360CF;box-shadow:0 1px 4px #27385810}
+.preview-toolbar button:hover{background:#fff;color:#5360cf}.preview-size{font-size:10px;color:#8c95a8;min-width:84px;text-align:right;font-variant-numeric:tabular-nums}
+.preview-stage{flex:1;min-height:0;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#F6F7FC,#E7EBF3)}
+.preview-device{position:relative;flex-shrink:0;overflow:hidden;background:#fff;isolation:isolate}
+.preview-device iframe{border:0;display:block;transform-origin:top left;background:#F7F9FC}
+.mode-responsive .preview-device,.mode-responsive iframe{width:100%;height:100%}
+.preview-stage:not(.mode-responsive) .preview-device{border-radius:23px;box-shadow:0 0 0 5px #f9faff,0 0 0 6px #cdd4e1,0 18px 50px #34445c24}
+.mode-landscape .preview-device{border-radius:18px!important}
+@media(max-width:560px){.preview-toolbar{height:43px;padding:0 8px;gap:8px}.preview-title{font-size:10px;gap:4px}.preview-title small,.preview-size{display:none}.preview-toolbar button{padding:4px 8px;font-size:10px}.preview-toolbar [role=group]{margin-left:auto}}

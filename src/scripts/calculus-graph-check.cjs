@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');
+const {chooseCalculator}=require('./calculator-page.cjs');
+const {setGraphVisible}=require('./graph-visibility.cjs');
+const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true,channel:'msedge'});try{
+ const page=await browser.newPage({viewport:{width:1100,height:850}});await page.goto('http://localhost:5173/?preview=1');
+ await page.getByRole('button',{name:'主菜单：选择数学模块',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'高级计算器',exact:true}).click();await chooseCalculator(page,'微积分');
+ const root=page.getByRole('region',{name:'微积分工作区',exact:true});
+ await root.getByRole('combobox',{name:'选择运算',exact:true}).click();await root.getByRole('option',{name:'三重积分',exact:true}).click();await root.getByRole('textbox',{name:'原始函数',exact:true}).fill('1');
+ await root.getByRole('button',{name:'计算三重积分',exact:true}).click();await root.getByLabel('微积分计算结果',{exact:true}).waitFor();await setGraphVisible(root,true);
+ await page.waitForFunction(()=>{const e=document.querySelector('.calculus-real-plot .surface-canvas');return +e?.dataset.drawnTriangles>0;});
+ await page.waitForTimeout(500);console.log('GPU',await root.locator('.surface-canvas').evaluate(e=>({...e.dataset,width:e.clientWidth,height:e.clientHeight,canvas:[e.querySelector('canvas').width,e.querySelector('canvas').height]})));
+ await page.screenshot({path:'artifacts/calculus-graph-ball-ready.png'});
+ await setGraphVisible(root,false);await root.getByRole('combobox',{name:'选择运算',exact:true}).click();await root.getByRole('option',{name:'定积分',exact:true}).click();await root.getByRole('textbox',{name:'原始函数',exact:true}).fill('x^2');await root.getByRole('button',{name:'计算定积分',exact:true}).click();await root.getByLabel('微积分计算结果',{exact:true}).waitFor();await setGraphVisible(root,true);
+ const gradient=await root.locator('linearGradient').getAttribute('id'),matching=await page.locator('[id="'+gradient+'"]').count();
+ assert.equal(matching,1,'integral gradient id must not collide with hidden sibling plots');
+ await root.getByRole('textbox',{name:'原始函数',exact:true}).fill('2');await root.getByRole('button',{name:'计算定积分',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.calculus-results')?.getAttribute('aria-busy')==='false');
+ const fill=root.locator('.plot-host path[fill^="url("]');assert.equal(await fill.count(),1);assert((await fill.getAttribute('d')).length>20);
+ const shaded=await root.locator('.plot-host').screenshot({path:'artifacts/calculus-shaded-area-ready.png'});await fill.evaluate(e=>e.style.fill='none');const unshaded=await root.locator('.plot-host').screenshot();assert(!shaded.equals(unshaded),'integral fill must change rendered pixels');
+ console.log('PASS nonempty GPU domain, isolated SVG gradients, and actual integral shading pixels');
+}finally{await browser.close();}})().catch(error=>{console.error(error);process.exit(1);});

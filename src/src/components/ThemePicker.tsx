@@ -1,0 +1,5 @@
+import { Check } from 'lucide-react';
+import { themes,themeVariables,type ThemeId } from '../theme';
+export function ThemePicker({value,onChange}:{value:ThemeId;onChange:(value:ThemeId)=>void}){
+ return <div className="theme-options" role="radiogroup" aria-label="主题外观">{Object.values(themes).map(theme=><button role="radio" aria-checked={value===theme.id} aria-label={theme.name} className={`theme-option ${value===theme.id?'chosen':''}`} data-preview-theme={theme.id} key={theme.id} onClick={()=>onChange(theme.id)} style={themeVariables(theme)}><div className="theme-thumbnail" aria-hidden="true"><div className="preview-graph"><svg viewBox="0 0 160 46"><path d="M0 23H160 M80 0V46" className="preview-axis"/><path d="M0 26C20 -6 38 2 58 26S98 53 120 22 147 1 160 20" className="preview-curve"/></svg></div><div className="preview-keys">{Array.from({length:18},(_,i)=><span key={i} className={i===17?'preview-accent':''}/>)}</div></div><span className="theme-option-caption"><b>{theme.name}</b><small>{theme.description}</small></span><span className="theme-selection">{value===theme.id?<Check size={13}/>:null}</span></button>)}</div>;
+}

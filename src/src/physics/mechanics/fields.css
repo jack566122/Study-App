@@ -1,0 +1,46 @@
+.mechanics-field-inspector { min-width: 0; }
+.mechanics-field-runtime-error { position: absolute; top: 64px; right: 56px; left: 56px; padding: 8px 12px; border: 1px solid var(--ui-border); border-radius: 10px; color: var(--ui-text-primary); background: var(--ui-surface); font-size: 12px; z-index: 5; }
+.mechanics-field-runtime-error p { margin: 0; }
+.mechanics-field-section { min-width: 0; margin: 15px 0 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--ui-border); }
+.mechanics-field-section > legend { padding: 0 7px 0 0; color: var(--ui-text-primary); font-size: 12px; }
+.mechanics-field-section > .theme-select { margin-bottom: 12px; }
+.mechanics-field-section > .theme-select .theme-select-trigger { width: 100%; min-height: 42px; }
+.mechanics-field-section .mechanics-field-note { line-height: 1.6; }
+.mechanics-expression-field { min-width: 0; margin-bottom: 8px; }
+.mechanics-expression-field > label, .mechanics-polygon-editor > label { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; margin-bottom: 4px; color: var(--ui-text-secondary); font-size: 11px; }
+.mechanics-expression-field label > span, .mechanics-polygon-editor label > span { font-size: 10px; white-space: nowrap; }
+.mechanics-expression-field input, .mechanics-polygon-editor textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 42px; padding: 8px; border: 1px solid var(--ui-border); border-radius: 9px; background: var(--ui-background); color: var(--ui-text-primary); font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; }
+.mechanics-expression-field input { text-overflow: ellipsis; }
+.mechanics-expression-field input:focus, .mechanics-polygon-editor textarea:focus { outline: 2px solid color-mix(in srgb, var(--ui-accent-primary) 40%, transparent); outline-offset: 1px; }
+.mechanics-expression-field input[aria-invalid=true], .mechanics-polygon-editor textarea[aria-invalid=true] { border-color: var(--ui-graph-curve); }
+.mechanics-expression-field small, .mechanics-expression-error { display: block; margin-top: 4px; padding-inline-start: 5px; border-inline-start: 2px solid var(--ui-graph-curve); color: var(--ui-text-primary); font-size: 11px; line-height: 1.5; }
+.mechanics-polygon-editor { margin-top: 10px; }
+.mechanics-polygon-editor textarea { resize: vertical; min-height: 95px; line-height: 1.65; }
+.mechanics-field-inline-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.mechanics-field-inline-actions .liquid-glass-button, .mechanics-field-add-condition { min-height: 40px; font-size: 11px; }
+.mechanics-field-segments { display: flex; gap: 4px; padding: 3px; margin-bottom: 10px; border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-background); }
+.mechanics-field-segments button { flex: 1; min-width: 0; min-height: 38px; padding: 5px 6px; border: 0; border-radius: 7px; background: transparent; color: var(--ui-text-secondary); font: inherit; font-size: 11px; cursor: pointer; }
+.mechanics-field-segments button[aria-pressed=true] { background: var(--ui-surface); color: var(--ui-text-primary); box-shadow: 0 1px 3px #0000000c; }
+.mechanics-field-segments button:focus-visible { outline: 2px solid var(--ui-accent-primary); outline-offset: 1px; }
+.mechanics-field-condition { margin-bottom: 11px; }
+.mechanics-field-condition-heading { display: flex; align-items: center; justify-content: space-between; min-height: 40px; gap: 7px; }
+.mechanics-field-condition-heading > span { color: var(--ui-text-secondary); font-size: 11px; }
+.mechanics-field-condition-heading > .theme-select { flex: 1; min-width: 0; }
+.mechanics-field-condition-heading .theme-select-trigger { width: 100%; min-height: 38px; font-size: 11px; }
+.mechanics-field-condition-heading > .liquid-glass-button { flex-shrink: 0; width: 36px; min-height: 36px; padding: 6px; }
+.mechanics-field-region { cursor: grab; }
+.mechanics-field-region:active { cursor: grabbing; }
+.mechanics-field-outline { stroke: currentColor; stroke-linejoin: round; }
+.mechanics-field-region[data-enabled=false] .mechanics-field-outline { stroke-dasharray: 5 4; }
+.mechanics-field-region[data-selected=true] .mechanics-field-outline { filter: drop-shadow(0 0 2px color-mix(in srgb, currentColor 30%, transparent)); }
+.mechanics-field-markings { pointer-events: none; }
+.mechanics-field-markings path, .mechanics-field-markings circle { stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mechanics-field-control { cursor: nwse-resize; touch-action: none; }
+.mechanics-field-control[data-field-handle=n], .mechanics-field-control[data-field-handle=s] { cursor: ns-resize; }
+.mechanics-field-control[data-field-handle=e], .mechanics-field-control[data-field-handle=w] { cursor: ew-resize; }
+.mechanics-field-control[data-field-handle=ne], .mechanics-field-control[data-field-handle=sw] { cursor: nesw-resize; }
+.mechanics-field-control[data-field-handle=rotate] { cursor: grab; }
+.mechanics-field-control-dot { fill: var(--ui-surface, white); stroke: currentColor; stroke-width: 1.5; }
+.mechanics-field-control-stem, .mechanics-field-control-bounds { fill: none; stroke: currentColor; stroke-width: 1; stroke-opacity: .65; pointer-events: none; }
+.mechanics-field-control-bounds { stroke-dasharray: 4 3; stroke-opacity: .5; }
+.mechanics-field-control:focus-visible .mechanics-field-control-dot { stroke-width: 3; }

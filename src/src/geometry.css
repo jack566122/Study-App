@@ -1,0 +1,229 @@
+.geometry-workbench{position:relative;display:grid;grid-template-columns:minmax(270px,325px) minmax(0,1fr);height:100dvh;min-height:320px;color:var(--ui-text-primary)}
+.geometry-scene{position:relative;grid-column:2;grid-row:1;min-width:0;min-height:0;overflow:hidden;background:var(--ui-graph-background)}
+.geometry-workbench[data-panel-hidden=true] .geometry-scene{grid-column:1/-1}
+.geometry-scene>svg{display:block;width:100%;height:100%;min-height:0}
+.geometry-scene>svg.geometry-orbit{touch-action:none;cursor:grab}
+.geometry-scene>svg.geometry-orbit:active{cursor:grabbing}
+.geometry-gesture-canvas{touch-action:none;cursor:crosshair}
+.geometry-drawing-active .geometry-sample-object{pointer-events:none}
+.geometry-motion-input{display:flex;flex-direction:column;gap:9px;margin:10px 0}
+.geometry-motion-input>.geometry-inline-heading>.theme-select{width:auto;min-width:130px}
+.geometry-motion-row{display:flex;align-items:center;gap:5px}
+.geometry-motion-row>.module-field{flex:1;min-width:0}
+.geometry-motion-row>.geometry-icon{flex:none}
+.geometry-motion-input .integral-add-options{z-index:20}
+.geometry-motion-handle{cursor:grab;touch-action:none}
+.geometry-motion-handle:active{cursor:grabbing}
+.geometry-motion-handle:focus-visible{outline:2px solid var(--ui-accent-primary)}
+.geometry-construction-guide,.geometry-sketch-ink,.geometry-sketch-preview{fill:none;stroke:var(--ui-accent-primary);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.geometry-construction-guide{stroke-dasharray:5 4}
+.geometry-sketch-ink{opacity:.75}
+.geometry-sketch-preview{cursor:move}
+.geometry-sketch-closed{fill:color-mix(in srgb,var(--ui-accent-primary) 10%,transparent)}
+.geometry-catalog-ghost{stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.geometry-sketch-handle{cursor:grab}
+.geometry-sketch-handle:active{cursor:grabbing}
+.geometry-handle-mark{fill:var(--ui-surface);stroke:var(--ui-accent-primary);stroke-width:1.8}
+.geometry-scene-status{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 9px;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-surface);color:var(--ui-text-secondary);font-size:11px;pointer-events:none}
+.geometry-sample-object{cursor:pointer;outline:none}.geometry-sample-object:focus-visible>[data-shape]{filter:drop-shadow(0 0 3px var(--ui-accent-primary))}
+.geometry-selecting .geometry-sample-object:not([data-point-target=true]){pointer-events:none}
+.themed-workspace[data-theme] .geometry-scene .geometry-view-tools{top:calc(var(--floating-header-height) + 12px);right:14px;flex-direction:column;align-items:center;gap:3px}
+.geometry-edit-tools{position:relative;z-index:1;display:flex;flex-direction:column;gap:3px}
+.geometry-quick-pencil{position:relative;display:inline-flex}
+.geometry-view-tools .glass-button-content>.geometry-quick-pencil{overflow:visible}
+.themed-workspace[data-theme] .geometry-scene .geometry-view-tools button.liquid-glass-button .geometry-quick-bolt{position:absolute;right:-5px;bottom:-3px;width:9px;height:9px;stroke-width:2.2;fill:var(--ui-graph-background)}
+.geometry-view-tools button:disabled{opacity:.4;cursor:default}
+.themed-workspace[data-theme] .geometry-view-tools button{width:34px;height:34px;min-height:34px;padding:5px}
+.themed-workspace[data-theme] :is(.geometry-view-tools>.geometry-sketch-toggle,.geometry-edit-tools>button)[aria-pressed=true]{color:var(--ui-accent-primary)}
+.themed-workspace[data-theme] :is(.geometry-view-tools>.geometry-sketch-toggle,.geometry-edit-tools>button)[aria-pressed=true]>.glass-face{background-color:color-mix(in srgb,var(--ui-accent-primary) 26%,var(--ui-glass-active-tint))}
+.geometry-edit-transform{min-width:0;margin:10px 0;padding:8px;border:1px solid var(--ui-border);border-radius:10px}
+.geometry-edit-transform legend{padding:0 5px;color:var(--ui-text-secondary);font-size:12px}
+.geometry-edit-hint{pointer-events:none}
+.themed-workspace[data-theme] .geometry-workbench>button.geometry-panel-restore{position:absolute;left:auto;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;width:36px;height:36px;min-height:36px;padding:5px}
+.geometry-workbench[data-panel-hidden=true] .geometry-connect-tray{margin-bottom:45px}
+.themed-workspace[data-theme] .geometry-scene .geometry-connect-tray{position:absolute;right:58px;bottom:12px;z-index:5;width:max-content;max-width:calc(100% - 70px);padding:9px 11px;border-radius:20px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px}
+.geometry-connect-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--ui-text-primary)}
+.themed-workspace .geometry-connect-heading>button{display:grid;place-items:center;width:28px;min-height:28px;padding:4px;color:var(--ui-text-secondary);border:0;background:transparent;box-shadow:none}
+.geometry-connect-actions{position:relative;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.themed-workspace .geometry-connect-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:11px;min-height:33px;padding:5px 9px;color:var(--ui-text-primary);background:transparent;box-shadow:none;border:0;border-radius:12px}
+.themed-workspace .geometry-connect-actions>button:last-child{color:var(--ui-accent-primary);border:1px solid var(--ui-glass-rim)}
+.geometry-connect-actions button:disabled{opacity:.4;cursor:default}.geometry-connect-tray button:focus-visible{outline:2px solid var(--ui-accent-primary);outline-offset:1px}
+.geometry-panel{grid-column:1;grid-row:1;min-width:0;min-height:0;display:flex;flex-direction:column;padding-top:var(--floating-header-height);border-right:1px solid var(--ui-border);background:var(--ui-panel-background)}
+.geometry-panel[hidden]{display:none}
+.geometry-panel-header{display:flex;align-items:center;justify-content:space-between;padding:13px 12px 10px;gap:6px;flex-shrink:0}
+.geometry-panel-header>span{margin-left:auto;min-width:0;overflow:hidden;white-space:nowrap;font-size:10px;color:var(--ui-text-secondary)}
+.themed-workspace .geometry-panel-header .geometry-panel-collapse{width:33px;height:33px;min-height:33px;flex-shrink:0;padding:4px}
+.themed-workspace .geometry-panel-header .geometry-delete-mode-toggle{width:33px;height:33px;min-height:33px;flex-shrink:0;padding:4px}
+.themed-workspace .geometry-panel-header .geometry-delete-mode-toggle[aria-pressed=true]{color:var(--ui-accent-primary)}
+.geometry-delete-actions{display:flex;align-items:center;gap:6px;padding:0 12px 8px;flex-shrink:0}
+.geometry-delete-actions>span{min-width:0;flex:1;font-size:11px;color:var(--ui-text-secondary)}
+.themed-workspace .geometry-delete-actions>button{min-height:32px;padding:4px 8px;flex-shrink:0;font-size:11px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:9px;box-shadow:none;color:var(--ui-text-primary)}
+.geometry-delete-actions>button:disabled{opacity:.45}
+.themed-workspace .geometry-quick-construct{display:inline-flex;align-items:center;flex-shrink:0;white-space:nowrap;min-width:0;min-height:36px;padding:6px 8px;gap:4px;font-size:11px;border-radius:12px;background:var(--ui-surface);color:var(--ui-text-primary);box-shadow:none;border:1px solid var(--ui-border)}
+.themed-workspace .geometry-quick-construct[aria-pressed=true]{color:var(--ui-accent-primary);background:var(--ui-active-background);border-color:var(--ui-accent-primary)}
+.geometry-drawing-settings{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.geometry-drawing-settings .theme-select{min-width:0}
+.geometry-canvas-editor{position:absolute;z-index:5;border-radius:15px}
+.themed-workspace[data-theme] .geometry-canvas-editor .geometry-inspector{position:relative;inset:auto;box-sizing:border-box;display:grid;gap:6px;padding:8px;width:100%;border-radius:15px}
+.geometry-inspector> :not(.glass-face){position:relative;min-width:0}
+.geometry-inspector-header,.geometry-inspector-actions{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.geometry-inspector-header h2{font-size:12px;font-weight:650;line-height:1.3;margin:0 0 0 4px;overflow-wrap:anywhere}
+.geometry-inspector-plane{font-size:10px;color:var(--ui-text-secondary);padding-inline:4px}
+.themed-workspace .geometry-inspector .theme-select-trigger{width:100%;min-height:32px;font-size:11px}
+.geometry-measurement-layer{position:absolute;inset:0;pointer-events:none}
+.themed-workspace .geometry-measurement-layer .geometry-measurement-tag{position:absolute;z-index:5;box-sizing:border-box;display:block;min-height:0;min-width:0;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:11px;font-weight:600;line-height:22px;font-variant-numeric:tabular-nums;color:var(--ui-text-primary);background:color-mix(in srgb,var(--ui-surface) 92%,transparent);border:1px solid var(--ui-border);border-radius:7px;box-shadow:none}
+.geometry-measurement-tag:is(button){pointer-events:auto;touch-action:manipulation}
+.themed-workspace .geometry-measurement-layer button.geometry-measurement-tag:is(:hover,[aria-expanded=true]){background:var(--ui-active-background);border-color:var(--ui-accent-primary);color:var(--ui-accent-primary)}
+.geometry-measurement-editor{position:absolute;z-index:6;box-sizing:border-box;pointer-events:auto;padding:8px;border:1px solid var(--ui-border);border-radius:12px;background:var(--ui-panel-background);box-shadow:0 4px 14px #0002}
+.geometry-measurement-editor .theme-select-trigger{width:100%}
+.themed-workspace :is(.geometry-inspector-actions,.geometry-inspector-input)>button,.themed-workspace .geometry-inspector .geometry-inspector-axes{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:32px;min-width:28px;padding:4px 6px;font-size:11px;background:var(--ui-surface);color:var(--ui-text-primary);border:1px solid var(--ui-border);box-shadow:none;border-radius:8px}
+.themed-workspace .geometry-inspector .geometry-inspector-confirm{color:var(--ui-accent-primary);border-color:var(--ui-accent-primary)}
+.geometry-inspector button:disabled{opacity:.45}
+.geometry-inspector button:focus-visible,.geometry-measurement-layer :is(button,input):focus-visible{outline:2px solid var(--ui-accent-primary);outline-offset:1px}
+.geometry-inspector-input{display:flex;align-items:end;flex-wrap:wrap;gap:4px}
+.geometry-inspector-input>label{flex:1 0 112px;min-width:0;display:grid;gap:3px;color:var(--ui-text-secondary);font-size:10px}
+.geometry-inspector-input input{box-sizing:border-box;width:100%;min-width:0;min-height:32px;padding:4px 6px;color:var(--ui-text-primary);border:1px solid var(--ui-border);border-radius:7px;background:var(--ui-surface);font-size:16px}
+.geometry-inspector-input>p{flex-basis:100%;margin:2px 0}
+.geometry-form-hint{color:var(--ui-text-secondary);font-size:11px;margin:0 0 8px}
+.themed-workspace button.geometry-add{display:flex;align-items:center;gap:7px;flex-shrink:0;white-space:nowrap;min-height:36px;padding:7px 12px;font-size:12px;color:var(--ui-accent-primary);background:transparent;border:1px solid var(--ui-border);border-radius:12px;box-shadow:none}
+.geometry-panel-scroll{padding:0 12px 14px;overflow:auto;min-height:0;overscroll-behavior:contain}
+.geometry-type-picker,.geometry-composer{padding:10px 4px 15px;border-bottom:1px solid var(--ui-border);margin-bottom:10px;min-width:0}
+.geometry-inline-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:12px}
+.geometry-inline-heading h2{font-size:13px;font-weight:600;margin:0;line-height:1.5}.geometry-inline-heading h2:focus{outline:none}
+.geometry-type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.themed-workspace .geometry-type-grid>button{display:flex;align-items:center;flex-direction:column;gap:7px;justify-content:center;min-height:64px;padding:9px 5px;font-size:11px;border-radius:12px;border:1px solid var(--ui-border);background:var(--ui-surface);box-shadow:none;color:var(--ui-text-primary);white-space:normal}
+.geometry-type-grid>button>svg{color:var(--ui-accent-primary)}
+.themed-workspace .geometry-type-grid>button[aria-pressed=true]{border-color:var(--ui-accent-primary);color:var(--ui-accent-primary);background:var(--ui-active-background)}
+.themed-workspace .geometry-tool-picker-trigger{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:5px 8px;border:1px solid var(--ui-border);border-radius:9px;background:var(--ui-surface);color:var(--ui-text-primary);box-shadow:none;font-size:11px}
+.geometry-auto-parameters{padding-top:10px;margin-top:12px;border-top:1px solid var(--ui-border)}
+.geometry-parameter-complete{display:flex;justify-content:flex-end;margin-top:8px}
+.themed-workspace .geometry-parameter-complete>button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:4px 9px;font-size:11px;border-radius:8px;border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-accent-primary);box-shadow:none}
+.geometry-auto-parameters>p{font-size:10px;color:var(--ui-text-secondary);line-height:1.6;margin:0 0 10px}
+.geometry-parameter-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.geometry-parameter-fields .analysis-number{gap:7px}.geometry-parameter-fields input[type=range]{accent-color:var(--ui-accent-primary)}
+.geometry-object-parameters{padding:5px 12px 13px}.geometry-object-parameters>small{display:block;font-size:10px;color:var(--ui-text-secondary);margin-top:10px}
+.geometry-workbench>.module-keyboard{width:325px;right:auto;max-height:72dvh!important}
+.geometry-editing-expression .geometry-panel-scroll{padding-bottom:340px}
+.geometry-composer input.math{font-size:19px;min-height:48px}
+.themed-workspace .geometry-composer .formula-field-display :is(.inline-formula-field,.formula-field-notation) .structured-formula{min-height:40px;padding:4px 8px;font-size:21px}
+.themed-workspace .geometry-composer .module-field input{min-height:32px}
+.geometry-workbench>.analysis-keyboard .structured-formula{min-height:56px;padding:8px 10px}
+.geometry-workbench .key-clear-label{font-family:var(--ui-ui-font-family);font-style:normal;font-size:.78em;font-weight:600;letter-spacing:0}
+.themed-workspace[data-theme] .geometry-canvas-editor .geometry-inspector{gap:4px;padding:6px;border-radius:12px}
+.themed-workspace .geometry-inspector-actions>button{min-height:28px;font-size:10px;padding:3px 5px}
+.themed-workspace[data-theme] .geometry-scene .geometry-add-confirm{bottom:28px;right:72px;padding:6px 8px;gap:3px;border-radius:12px;font-size:11px}
+.geometry-add-confirm .geometry-connect-actions button{min-height:28px;padding:3px 6px;font-size:11px}
+.themed-workspace button.geometry-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:32px;min-width:30px;width:30px;padding:6px;background:transparent;border:0;box-shadow:none;color:var(--ui-text-secondary)}
+.geometry-composer .module-fields{gap:12px 10px}.geometry-composer .module-field input{min-height:38px;font-size:13px}.geometry-extra{display:flex;flex-direction:column;gap:12px;margin-top:15px}.geometry-extra>small{font-size:10px;color:var(--ui-text-secondary)}
+.geometry-composer .module-field{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px;min-width:0}
+.geometry-composer .module-field>span:first-child{max-width:64px;line-height:1.35}
+.geometry-composer .module-field>.formula-field-display{min-width:0;width:100%}
+.themed-workspace .geometry-composer .formula-field-display[data-keep-notation]{--inline-formula-size:18px}
+.geometry-composer .module-field>.analysis-field-error{grid-column:1/-1;max-width:none}
+.geometry-compact-composer{padding:8px 2px 10px;margin-bottom:6px}
+.geometry-compact-composer .geometry-inline-heading{margin-bottom:7px}
+.geometry-segment-definition{width:148px;max-width:55%;margin-left:auto;flex-shrink:0}
+.themed-workspace .geometry-segment-definition .theme-select-trigger{width:100%;min-height:28px;height:28px;padding:3px 6px;font-size:10px}
+.geometry-compact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}
+.geometry-compact-fields>div{min-width:0}
+.geometry-compact-fields .module-field{gap:3px;min-width:0;font-size:11px}
+.themed-workspace .geometry-compact-fields .formula-field-display[data-keep-notation]{--inline-formula-size:16px}
+.themed-workspace .geometry-compact-fields .module-field input{min-height:32px;font-size:16px;padding:3px 4px}
+.themed-workspace .geometry-compact-fields .formula-field-display :is(.inline-formula-field,.formula-field-notation) .structured-formula{min-height:32px;padding:3px 4px;font-size:17px}
+.geometry-compact-fields .theme-select-trigger{width:100%;min-height:34px;font-size:12px}
+.geometry-lock-field{display:flex;align-items:center;gap:3px}
+.geometry-lock-field>fieldset{border:0;padding:0;margin:0;flex:1;min-width:0}
+.themed-workspace .geometry-lock-field>.geometry-parameter-lock{flex:0 0 23px;width:23px;min-width:23px;min-height:32px;padding:3px;border:0;border-radius:7px;background:transparent;box-shadow:none;color:var(--ui-text-secondary)}
+.themed-workspace .geometry-lock-field>.geometry-parameter-lock[aria-pressed=true]{color:var(--ui-accent-primary);background:var(--ui-active-background)}
+.geometry-lock-field[data-locked=true] .formula-field-display{outline:1px solid color-mix(in srgb,var(--ui-accent-primary) 25%,transparent);border-radius:9px}
+.geometry-extra .theme-select-trigger{width:100%;font-size:12px;min-height:34px}.geometry-path-slider{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ui-text-secondary)}.geometry-path-slider input{min-width:0;flex:1;accent-color:var(--ui-accent-primary)}
+.geometry-vector-result{display:block;min-height:36px;padding:8px 10px;border:1px solid var(--ui-border);border-radius:9px;background:var(--ui-surface);color:var(--ui-text-primary);font-size:13px;overflow-wrap:anywhere}
+.geometry-form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.geometry-form-actions>button{display:inline-flex;align-items:center;gap:5px;min-height:35px;font-size:11px;padding:7px 11px}.geometry-form-actions>button:not(.primary){background:transparent;color:var(--ui-text-secondary);box-shadow:none}
+.geometry-object-row{min-width:0;border-bottom:1px solid var(--ui-border);padding:3px 0}
+.geometry-object-row.is-selected{border-radius:12px;background:color-mix(in srgb,var(--ui-accent-primary) 5%,transparent);border-bottom-color:transparent;margin:3px 0}
+.geometry-object-line{display:flex;align-items:center;min-width:0;gap:1px}
+.geometry-delete-row{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;border-radius:8px}
+.geometry-delete-track{position:absolute;inset:3px 0;display:flex;align-items:center;padding-left:16px;visibility:hidden;color:var(--ui-text-primary);background:color-mix(in srgb,#df4966 26%,var(--ui-surface))}
+.geometry-delete-row[data-swiping=true] .geometry-delete-track{visibility:visible}
+.geometry-delete-row[data-swipe-ready=true] .geometry-delete-track{background:color-mix(in srgb,#df4966 52%,var(--ui-surface))}
+.geometry-delete-line{position:relative;background:var(--ui-panel-background)}
+.geometry-delete-content{display:flex;align-items:center;flex:1;min-width:0;gap:8px;min-height:48px;padding:8px 7px;box-sizing:border-box}
+.geometry-delete-content>svg{color:var(--ui-text-secondary);flex-shrink:0}
+.themed-workspace button.geometry-object-trigger{display:flex;align-items:center;gap:8px;flex:1;min-width:0;min-height:54px;padding:8px 7px;background:transparent;border:0;box-shadow:none;color:var(--ui-text-primary);text-align:left}
+.geometry-object-trigger>svg{color:var(--ui-text-secondary);flex-shrink:0}.geometry-object-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}.geometry-object-copy strong{font-size:12px;font-weight:600}.geometry-object-copy small{display:block;font-size:10px;font-weight:400;color:var(--ui-text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geometry-object-color{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.geometry-object-tools{display:flex;align-items:center;gap:1px;padding:3px 5px 7px;flex-wrap:wrap}
+.geometry-part-list{display:flex;flex-wrap:wrap;gap:5px;padding:2px 10px 10px}
+.themed-workspace .geometry-part-list>button{min-height:29px;padding:3px 9px;font-size:11px;color:var(--ui-accent-primary);background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:8px;box-shadow:none}
+.themed-workspace .geometry-object-tools>button{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;min-height:33px;font-size:10px;padding:5px;background:transparent;border:0;box-shadow:none;color:var(--ui-text-secondary);white-space:nowrap}
+.themed-workspace .geometry-object-tools>button[aria-expanded=true]{color:var(--ui-accent-primary);background:var(--ui-surface);border-radius:9px}
+.themed-workspace .geometry-object-tools>button.geometry-delete{flex:0 0 29px;padding:5px}.geometry-object-tools button:hover{color:var(--ui-accent-primary)}
+.geometry-color-options{display:flex;justify-content:space-evenly;gap:4px;padding:3px 10px 10px}
+.themed-workspace .geometry-color-options>button{display:grid;place-items:center;min-height:32px;width:32px;padding:6px;border:0;background:transparent;box-shadow:none}.geometry-color-options button>span{width:19px;height:19px;border-radius:50%;border:2px solid var(--ui-surface)}.geometry-color-options button[aria-pressed=true]>span{outline:2px solid var(--ui-text-primary);outline-offset:2px}
+.geometry-transform{padding:4px 12px 12px}.geometry-transform-fields{display:flex;gap:9px}.geometry-transform-fields>.module-field{min-width:0;flex:1}.geometry-transform-fields input{min-height:34px;padding:6px 8px}.geometry-transform-action{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.geometry-transform-action>small{font-size:10px;color:var(--ui-text-secondary)}.geometry-transform-action>button{min-height:32px;font-size:11px;padding:6px 10px;color:var(--ui-accent-primary);background:var(--ui-surface);border:1px solid var(--ui-border);box-shadow:none}
+.geometry-error{font-size:11px;line-height:1.7;color:var(--ui-text-primary);border-left:2px solid var(--ui-accent-primary);padding-left:8px;margin:8px 0}
+.geometry-empty{font-size:11px;color:var(--ui-text-secondary);padding:20px 8px;margin:0;text-align:center}
+.themed-workspace button.geometry-undo{display:flex;align-items:center;gap:6px;font-size:11px;padding:7px;min-height:33px;background:transparent;color:var(--ui-accent-primary);box-shadow:none;margin-top:8px}
+.geometry-live-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.geometry-information-stack{position:absolute;top:calc(var(--floating-header-height,56px) + 10px);left:12px;z-index:5;width:190px;max-width:calc(100% - 90px);max-height:calc(100% - var(--floating-header-height,56px) - 28px);display:flex;flex-direction:column;gap:7px;overflow:auto;pointer-events:none;overscroll-behavior:contain}
+.themed-workspace[data-theme] .geometry-information-stack .geometry-information-card{position:relative;inset:auto;flex-shrink:0;box-sizing:border-box;display:grid;gap:5px;width:100%;padding:8px 9px;border-radius:13px;pointer-events:auto;color:var(--ui-text-primary)}
+.themed-workspace[data-theme] .geometry-information-stack .geometry-information-card>.glass-face{background:linear-gradient(140deg,var(--ui-glass-gloss),transparent 28% 80%,var(--ui-glass-rim)),color-mix(in srgb,var(--ui-panel-background) 24%,transparent);backdrop-filter:blur(6px) saturate(125%);-webkit-backdrop-filter:blur(6px) saturate(125%);box-shadow:inset 0 1px 0 var(--ui-glass-edge),0 3px 12px #00000009}
+.geometry-information-card>:not(.glass-face){position:relative;z-index:1}
+.geometry-information-heading{display:flex;align-items:center;gap:5px;min-width:0}
+.geometry-information-heading strong{flex:1;min-width:0;font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.geometry-information-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.themed-workspace .geometry-information-heading>button,.themed-workspace .geometry-information-hint>button{display:grid;place-items:center;flex-shrink:0;width:25px;min-width:25px;min-height:25px;padding:3px;color:var(--ui-text-secondary);background:transparent;border:0;box-shadow:none;border-radius:6px}
+.geometry-information-card dl{display:grid;gap:4px;margin:0}
+.geometry-information-card dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.geometry-information-card dt{font-size:10px;color:var(--ui-text-secondary);flex-shrink:0}
+.geometry-information-card dd{margin:0;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
+.geometry-information-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.geometry-information-options>label{display:flex;align-items:center;gap:5px;min-height:29px;font-size:11px;cursor:pointer}
+.themed-workspace .geometry-information-options input[type=checkbox]{width:14px;height:14px;min-height:0;padding:0;margin:0;accent-color:var(--ui-accent-primary)}
+.themed-workspace .geometry-information-card>.geometry-information-done{display:flex;align-items:center;justify-content:center;gap:4px;min-height:29px;padding:4px 7px;font-size:11px;color:var(--ui-accent-primary);background:var(--ui-glass-active-tint);border:1px solid var(--ui-border);border-radius:8px;box-shadow:none}
+.geometry-information-done:disabled{opacity:.45}
+.geometry-information-card p{font-size:11px;margin:0;line-height:1.6}
+.geometry-information-hint{display:flex;align-items:center;gap:7px;font-size:11px;max-width:calc(100% - 88px)}
+.geometry-information-card :is(button,input):focus-visible{outline:2px solid var(--ui-accent-primary);outline-offset:2px}
+@media(prefers-reduced-transparency:reduce){.themed-workspace[data-theme] .geometry-information-stack .geometry-information-card>.glass-face{background:var(--ui-surface-elevated);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(forced-colors:active){.themed-workspace[data-theme] .geometry-information-stack .geometry-information-card>.glass-face{background:Canvas;backdrop-filter:none}}
+.geometry-panel button:focus-visible,.geometry-panel input:focus-visible{outline:2px solid var(--ui-accent-primary);outline-offset:2px}
+@media(max-width:720px) and (orientation:portrait){
+ .geometry-workbench>.module-keyboard{width:100%;right:0}.geometry-editing-expression .geometry-panel{max-height:52dvh}
+ .geometry-workbench{display:flex;flex-direction:column;min-height:400px}
+ .geometry-scene{flex:1;min-height:200px}
+ .geometry-panel{flex:0 0 auto;max-height:36dvh;min-height:145px;border:1px solid var(--ui-border);border-width:1px 0 0;border-radius:21px 21px 0 0;padding-top:0}
+ .geometry-composing .geometry-panel,.geometry-workbench:has(.geometry-type-picker) .geometry-panel{max-height:52dvh}
+ .geometry-drawing-workbench.geometry-workbench .geometry-panel{height:40dvh;max-height:40dvh}
+ .geometry-panel-header{padding:11px 15px 8px}.geometry-panel-scroll{padding:0 12px calc(10px + env(safe-area-inset-bottom,0px))}.geometry-object-trigger{min-height:48px}
+ .geometry-type-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.themed-workspace .geometry-type-grid>button{min-height:58px}
+}
+@media (max-height:540px) and (orientation:landscape),(max-height:650px) and (max-width:720px) and (orientation:portrait){
+ .themed-workspace[data-theme] .geometry-view-tools button{width:29px;height:29px;min-height:29px}
+}
+@media(prefers-reduced-motion:reduce){.geometry-workbench *{scroll-behavior:auto}}
+
+/* Keep the backdrop behind every kind of content, including bare hint text.
+   A single backdrop per floating panel avoids nested blur on the tool buttons. */
+.themed-workspace[data-theme] .geometry-scene .floating-glass-toolbar>.glass-face{
+ z-index:-1;background:linear-gradient(145deg,var(--ui-glass-gloss),transparent 25% 80%,var(--ui-glass-rim)),color-mix(in srgb,var(--ui-panel-background) 20%,transparent);
+ backdrop-filter:blur(6px) saturate(120%);-webkit-backdrop-filter:blur(6px) saturate(120%);
+ border-color:var(--ui-glass-edge);box-shadow:inset 0 1px 0 var(--ui-glass-edge),0 3px 12px #0000000a;
+}
+.themed-workspace[data-theme] .geometry-scene .geometry-view-tools button.liquid-glass-button{
+ display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:34px;height:34px;min-width:34px;min-height:34px;padding:5px;margin:0;border:0;border-radius:50%;color:var(--ui-text-primary);
+}
+.themed-workspace[data-theme] .geometry-scene .geometry-view-tools button.liquid-glass-button>.glass-face{
+ z-index:-1;background:linear-gradient(145deg,var(--ui-glass-gloss),transparent 40%),color-mix(in srgb,var(--ui-panel-background) 10%,transparent);
+ border:1px solid var(--ui-glass-edge);border-radius:inherit;box-shadow:inset 0 1px 0 var(--ui-glass-rim);backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.themed-workspace[data-theme] .geometry-scene .geometry-view-tools button.liquid-glass-button[aria-pressed=true]{color:var(--ui-accent-primary)}
+.themed-workspace[data-theme] .geometry-scene .geometry-view-tools button.liquid-glass-button[aria-pressed=true]>.glass-face{
+ background:color-mix(in srgb,var(--ui-accent-primary) 17%,transparent);border-color:color-mix(in srgb,var(--ui-accent-primary) 40%,var(--ui-glass-edge));
+}
+.themed-workspace[data-theme] .geometry-scene .geometry-view-tools button.liquid-glass-button svg{width:17px;height:17px;stroke-width:1.8}
+@media (max-height:540px) and (orientation:landscape),(max-height:650px) and (max-width:720px) and (orientation:portrait){
+ .themed-workspace[data-theme] .geometry-scene .geometry-view-tools button.liquid-glass-button{width:29px;height:29px;min-width:29px;min-height:29px}
+}
+@media(prefers-reduced-transparency:reduce){.themed-workspace[data-theme] .geometry-scene .floating-glass-toolbar>.glass-face{background:var(--ui-surface-elevated);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(forced-colors:active){.themed-workspace[data-theme] .geometry-scene :is(.floating-glass-toolbar,button.liquid-glass-button)>.glass-face{background:Canvas;backdrop-filter:none;box-shadow:none;border-color:ButtonText}}

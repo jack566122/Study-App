@@ -1,0 +1,7 @@
+import { describe,it,expect } from 'vitest';
+import { themes,normalizeDisplaySettings,themeVariables } from './theme';
+describe('persisted theme preferences',()=>{
+ it('migrates old display settings without dropping grid/axis preferences',()=>{expect(normalizeDisplaySettings({grid:false,axes:false})).toEqual({grid:false,axes:false,theme:'minimal',reducedMotion:false});});
+ it('restores all theme choices and rejects invalid stored values',()=>{for(const theme of ['minimal','cyber','jelly'])expect(normalizeDisplaySettings({theme,reducedMotion:true}).theme).toBe(theme);expect(normalizeDisplaySettings({theme:'unknown',grid:'false',axes:null,reducedMotion:1})).toEqual({grid:true,axes:true,theme:'minimal',reducedMotion:false});expect(normalizeDisplaySettings(null).theme).toBe('minimal');});
+ it('supplies the same token vocabulary without geometry or layout overrides',()=>{const keys=Object.keys(themeVariables(themes.minimal)).sort();for(const theme of Object.values(themes)){expect(Object.keys(themeVariables(theme)).sort()).toEqual(keys);expect(theme.typography.lineHeight).toBe(themes.minimal.typography.lineHeight);expect(theme.typography.formulaFontSize).toBe(themes.minimal.typography.formulaFontSize);for(const value of Object.values(themeVariables(theme)))expect(typeof value).toBe('string');expect(keys.some(key=>/^--ui-(?:width|height|padding|gap|radius)$/.test(key))).toBe(false);}});
+});

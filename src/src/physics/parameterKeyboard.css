@@ -1,0 +1,28 @@
+:is(.mechanics-workbench,.el-lab) input[aria-haspopup="dialog"]:enabled{cursor:pointer;touch-action:manipulation}
+.physics-parameter-dialog {
+  box-sizing:border-box;width:min(760px,calc(100% - 16px));max-width:none;max-height:calc(100% - 12px);
+  padding:8px 12px;border:1px solid var(--ui-border);border-radius:16px;background:var(--ui-surface-elevated);
+  color:var(--ui-text-primary);box-shadow:var(--ui-shadow);overflow:auto;overscroll-behavior:contain;
+}
+.physics-parameter-dialog::backdrop{background:#202b4938}
+.physics-parameter-heading{padding:6px 36px 5px 0;font-size:15px}
+.physics-parameter-heading span{margin-inline-start:8px;font-size:12px;color:var(--ui-text-secondary)}
+.physics-parameter-dialog .formula-editor{position:static;box-sizing:border-box;width:100%;max-width:none;max-height:none;padding:0;border:0;box-shadow:none;background:transparent;overflow:visible;animation:none}
+.physics-parameter-dialog .formula-editor .dialog-heading{display:flex;margin:0;padding:0}
+.physics-parameter-dialog .dialog-heading>div:first-child,.physics-parameter-dialog .formula-editor-notation,.physics-parameter-dialog .calculation-preview{display:none}
+.physics-parameter-dialog .editor-heading-actions{position:absolute;top:6px;right:9px}
+.physics-parameter-dialog .structured-formula{min-height:40px;padding:5px 10px}
+.physics-parameter-dialog .input-assistance{min-height:25px;margin:0}
+.physics-parameter-dialog .input-assistance button{min-height:24px}
+.physics-parameter-dialog .reference-tabs.keyboard-tabs{margin:4px 0 6px}
+.physics-parameter-dialog .reference-tabs.keyboard-tabs button{min-height:32px}
+.physics-parameter-dialog .reference-keys>button{min-height:34px}
+.physics-letter-parameters{font-size:12px;margin-bottom:5px}
+.physics-letter-parameters summary{cursor:pointer;min-height:24px;line-height:24px}
+.physics-letter-parameters>div{display:flex;gap:8px}
+.physics-letter-parameters label{display:flex;align-items:center;gap:4px;min-width:0}
+.physics-letter-parameters input{width:100%;min-width:0;border:1px solid var(--ui-border);border-radius:6px;padding:4px;font-size:16px}
+.physics-parameter-error{font-size:12px;margin:4px 0;color:var(--ui-text-primary);border-inline-start:2px solid var(--ui-accent-primary);padding-inline-start:6px}
+@media (orientation:landscape) and (max-height:480px){
+  .physics-parameter-dialog .editor-footer{display:none}
+}

@@ -1,0 +1,119 @@
+/* Solver UI uses the existing calculator fields, panel materials and theme tokens. */
+.equation-workbench{padding:0 16px 24px;color:var(--ui-text-primary)}
+.equation-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,9fr);gap:18px;align-items:start}
+.equation-entry{grid-column:1;grid-row:1;min-width:0}
+.equation-type-picker{margin-bottom:14px}
+.equation-type-picker .theme-select,.equation-type-picker .theme-select-trigger{width:100%}
+.equation-output{grid-column:2;grid-row:1;min-width:0}
+.equation-results{display:flex;flex-direction:column;min-height:190px;max-height:360px}
+.equation-result-content{flex:1 1 auto;min-height:0;overflow:auto}
+.equation-results .equation-result-actions{flex:0 0 auto;justify-content:flex-end;margin-top:8px}
+.equation-results .module-panel-heading{margin-bottom:8px}
+.equation-results .equation-result-controls{display:flex;flex:0 0 auto;align-items:center;gap:8px}
+.equation-result-controls>.graph-toggle{margin-inline-start:auto}
+.equation-result-controls>.theme-select{width:auto}
+.equation-result-controls>.theme-select>.theme-select-trigger{height:32px;min-height:32px}
+.equation-result-status,.equation-result-note{margin:6px 0}
+.equation-result-status:empty{margin:0}
+.module-result .equation-solutions{display:grid;gap:7px;margin:10px 0;color:var(--ui-text-primary);font-size:clamp(18px,2.2vw,25px);line-height:1.45}
+.equation-solution{display:block;min-width:0;white-space:pre-wrap}
+.equation-notation .formula-fraction{padding:0 .14em;font-size:.86em;line-height:1.18;white-space:nowrap}
+.equation-notation .formula-fraction>span{padding:.12em .25em;box-sizing:border-box}
+.equation-notation .formula-fraction>span:first-child{border-bottom:1px solid currentColor}
+.equation-notation sup{font-size:.68em;line-height:0}
+.equation-notation .equation-power{display:inline-block;white-space:nowrap}
+.equation-notation .equation-power-exponent{display:inline-block;vertical-align:.55em;line-height:1.15;overflow:hidden;padding-inline:.06em}
+.equation-notation sub{font-size:.68em;line-height:0}
+.formula-field-display{display:grid;min-width:0;flex:1}
+.formula-field-display>input,.formula-field-notation{grid-area:1/1;min-width:0}
+.themed-workspace .formula-field-display[data-keep-notation]{--inline-formula-size:25px;position:relative}
+.themed-workspace .formula-field-display[data-keep-notation]>input{width:100%;height:100%;box-sizing:border-box;text-align:left;font-size:var(--inline-formula-size);cursor:text}
+.themed-workspace .formula-field-display[data-keep-notation]>.formula-field-notation{font-size:var(--inline-formula-size)}
+.themed-workspace .calculus-workbench .formula-field-display:has(>input[aria-label="原始函数"]){--inline-formula-size:28px}
+.formula-field-notation{display:none;align-self:center;padding:.2em 4px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.formula-field-display[data-has-value=true]:is(:not(:focus-within),[data-keep-notation])>input{-webkit-text-fill-color:transparent;caret-color:var(--ui-accent-primary)}
+.formula-field-display[data-has-value=true]:not(:has(.inline-formula-field)):is(:not(:focus-within),[data-keep-notation])>.formula-field-notation{display:block}
+.corner-math-field>.formula-field-display,.corner-expression>.formula-field-display,.equation-row .formula-field-display{font-size:23px}
+.module-field .formula-field-notation{padding-inline:10px}
+.formula-field-display:has(.formula-fraction)>.formula-field-notation{padding-block:.25em}
+.formula-editor-notation{padding:.18em .4em;color:var(--ui-text-primary);font-size:17px;max-width:100%;overflow:auto;white-space:nowrap}
+.equation-graph{min-height:0;margin-top:12px}
+.equation-graph .calculus-real-plot{min-height:clamp(220px,38dvh,440px)}
+.equation-coordinate-graph{display:block;width:100%;height:auto;max-height:360px;font:12px var(--ui-numeric-font-family)}
+.equation-plot-grid{fill:none;stroke:var(--ui-graph-grid);stroke-width:1}
+.equation-plot-labels{fill:var(--ui-graph-axis)}
+.equation-plot-path{stroke-linecap:round;stroke-linejoin:round}
+.equation-plot-point{fill:var(--ui-graph-curve);stroke:var(--ui-graph-background);stroke-width:2}
+.equation-complex-vector>line{stroke:var(--ui-graph-curve);stroke-width:2.5}
+.equation-complex-vector>path{fill:var(--ui-graph-curve)}
+.equation-variables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.equation-variables:has(>.module-field:only-child){grid-template-columns:max-content}
+.equation-variables>.module-field{flex-direction:row;align-items:center;min-width:0;gap:4px}
+.equation-variables>.module-field>span:first-child{white-space:nowrap}
+.themed-workspace .equation-variables .formula-field-display[data-keep-notation]{--inline-formula-size:13px;flex:0 1 64px;width:64px}
+.themed-workspace .equation-variables .formula-field-display>input,
+.themed-workspace .equation-variables .formula-field-display :is(.inline-formula-field,.formula-field-notation) .structured-formula{
+ min-height:34px;padding:5px 8px;font-family:var(--ui-ui-font-family);line-height:1.25;
+}
+.themed-workspace .equation-variables .inline-formula-field .structured-formula input{font-family:inherit}
+.equation-multivariate{align-items:center;margin:12px 0}
+.equation-rows{display:flex;flex-direction:column;gap:12px}
+.equation-row{display:flex;align-items:flex-end;gap:6px;min-width:0}
+.equation-row>.module-field{flex:1;min-width:0}
+.equation-row input.math{min-height:58px;font-size:22px;font-style:normal;text-overflow:ellipsis}
+.equation-workbench button.equation-delete{width:34px;min-width:34px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:6px;background:transparent;box-shadow:none;color:var(--ui-text-secondary)}
+.equation-workbench button.equation-delete:disabled{opacity:.32;cursor:default}
+.equation-workbench button.equation-delete:not(:disabled):hover{color:var(--ui-accent-primary);background:var(--ui-active-background)}
+.equation-workbench .equation-add{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 10px;color:var(--ui-accent-primary);background:transparent;box-shadow:none;font-size:12px;border:1px solid transparent}
+.equation-workbench .equation-add:hover{background:var(--ui-active-background)}
+.equation-options{margin-top:18px;align-items:end}
+.equation-options .theme-select{width:100%}
+.equation-options .theme-select-trigger{width:100%;min-height:40px}
+.equation-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ui-text-secondary);cursor:pointer}
+.equation-check input[type=checkbox]{width:16px;height:16px;accent-color:var(--ui-accent-primary);cursor:pointer}
+.equation-hint{font-size:11px;line-height:1.7;color:var(--ui-text-secondary);margin:8px 0}
+.equation-parameters{margin-top:4px}
+.equation-search{margin-top:16px;padding-top:14px;border-top:1px solid var(--ui-border)}
+.equation-parameters summary,.equation-search summary{cursor:pointer;font-size:12px;color:var(--ui-text-primary);padding:5px 0}
+.equation-solve{min-width:74px}
+.equation-solve:disabled{opacity:.6;cursor:default}
+.equation-parameter{padding:10px 0;border-bottom:1px solid var(--ui-border)}
+.equation-parameter-top{display:flex;align-items:center;gap:12px;min-height:25px;font-size:11px;color:var(--ui-text-secondary)}
+.equation-parameter-top strong{font-size:18px;font-weight:400;min-width:24px;color:var(--ui-text-primary)}
+.equation-parameter-top>.equation-delete{margin-left:auto}
+.equation-parameter-value{display:flex;align-items:center;gap:14px;padding-top:8px}
+.equation-parameter-value input[type=range]{flex:1;min-width:0;accent-color:var(--ui-accent-primary)}
+.equation-parameter-value input:not([type=range]){width:90px;min-width:0}
+.equation-workbench .equation-parameter-value input:not([type=range]){min-height:36px;padding:6px 10px;border:1px solid var(--ui-border);border-radius:9px;background:var(--ui-surface);color:var(--ui-text-primary);font-size:13px}
+.equation-symbols{padding:10px 2px}
+.equation-symbol-heading{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--ui-text-secondary)}
+.equation-symbol-heading>label{display:flex;align-items:center;gap:6px}
+.equation-symbol-heading input{width:48px;min-height:32px;padding:4px 6px;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-surface);color:var(--ui-text-primary)}
+.equation-symbol-buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.equation-symbol-buttons button{font-family:var(--ui-math-font-family);font-size:15px;min-height:36px;padding:6px 11px;background:var(--ui-surface);color:var(--ui-text-primary);border:1px solid var(--ui-border);box-shadow:none}
+.equation-symbol-buttons button:hover{background:var(--ui-active-background)}
+.equation-conditions{margin-top:16px}
+.equation-error{font-size:12px;color:var(--ui-text-primary);border-left:2px solid var(--ui-accent-primary);padding-left:10px;line-height:1.7}
+.equation-diagram{margin:0;min-height:300px;padding:14px;background:var(--ui-graph-background);background-image:linear-gradient(to right,var(--ui-graph-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--ui-graph-grid) 1px,transparent 1px);background-size:32px 32px}
+.equation-diagram figcaption{font-size:10px;color:var(--ui-text-secondary);margin-bottom:10px}
+.equation-diagram svg{width:100%;height:auto;max-height:430px;display:block;font:12px var(--ui-numeric-font-family);fill:var(--ui-graph-curve)}
+.equation-diagram text{fill:var(--ui-text-secondary)}
+.equation-keyboard .equation-symbol-buttons{margin-top:5px}
+.equation-keyboard .equation-differential-actions{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+.equation-keyboard .reference-tabs.keyboard-tabs{gap:4px}
+.equation-keyboard .reference-tabs.keyboard-tabs button{flex:1;min-width:0;padding:5px 6px;font-size:17px}
+.equation-keyboard .reference-tabs.keyboard-tabs button:last-child{margin-left:0}
+.equation-workbench:has(.equation-keyboard){padding-bottom:420px}
+.equation-workbench input:focus-visible,.equation-workbench summary:focus-visible{outline:2px solid var(--ui-accent-primary);outline-offset:2px}
+.equation-workbench input[aria-invalid=true]{border-color:var(--ui-accent-primary);outline:1px solid var(--ui-accent-primary)}
+@media(max-width:650px){
+ .equation-workbench{padding:0 12px 18px}
+ .equation-layout{display:flex;flex-direction:column;gap:14px}
+ .equation-entry,.equation-output{width:100%;box-sizing:border-box}
+ .equation-results{min-height:174px;max-height:min(300px,55dvh)}
+ .equation-coordinate-graph{font-size:15px}
+ .equation-diagram{min-height:0}
+ .equation-diagram svg{max-height:270px}
+ .equation-row input.math{font-size:21px;min-height:60px}
+ .equation-symbol-buttons button{flex:1 0 auto}
+}

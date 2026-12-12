@@ -1,0 +1,42 @@
+/* Explicit opt-in for floating controls. No keyboard, input or content-card selectors. */
+.themed-workspace[data-theme] button.liquid-glass-button,
+.themed-workspace[data-theme] .liquid-glass-label,
+.themed-workspace[data-theme] .floating-glass-toolbar{
+  position:relative;isolation:isolate;border-color:transparent;border-radius:999px;
+  background:transparent;box-shadow:none;color:var(--ui-glass-icon);
+}
+.themed-workspace[data-theme] button.liquid-glass-button:hover,
+.themed-workspace[data-theme] button.liquid-glass-button:active:not(:disabled),
+.themed-workspace[data-theme] button.liquid-glass-button[aria-pressed=true]{
+  background:transparent;border-color:transparent;box-shadow:none;color:var(--ui-glass-icon);transform:none;
+}
+.glass-face{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;box-sizing:border-box;border-radius:inherit;
+  border:1px solid var(--ui-glass-edge);
+  background:linear-gradient(145deg,var(--ui-glass-gloss),transparent 16% 84%,var(--ui-glass-rim)),var(--ui-glass-tint);
+  backdrop-filter:blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturation));
+  -webkit-backdrop-filter:blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturation));
+  box-shadow:inset 0 1px 0 var(--ui-glass-edge),inset 1px 0 0 var(--ui-glass-gloss),inset 0 -1px 0 var(--ui-glass-rim),0 0 0 1px var(--ui-glass-rim),var(--ui-glass-shadow);
+  transition:transform var(--ui-glass-release-duration) cubic-bezier(.2,.75,.3,1),box-shadow 160ms ease,background-color 160ms ease;
+}
+.glass-button-content{display:inline-flex;align-items:center;justify-content:center;gap:inherit;position:relative;pointer-events:none;min-width:0;max-width:100%;transition:transform var(--ui-glass-release-duration) ease-out}
+.glass-button-content>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.liquid-glass-button svg{stroke-width:2}
+.liquid-glass-button:active:not(:disabled)>.glass-face{transform:scale(var(--ui-glass-press-scale));background-color:var(--ui-glass-pressed-tint);box-shadow:inset 0 1px 2px var(--ui-glass-rim),0 1px 4px var(--ui-glass-rim);transition-duration:90ms}
+.liquid-glass-button:active:not(:disabled)>.glass-button-content{transform:scale(.98);transition-duration:90ms}
+.liquid-glass-button:is([aria-pressed=true],[aria-expanded=true])>.glass-face{background-color:var(--ui-glass-active-tint)}
+@media(hover:hover){.liquid-glass-button:hover:not(:disabled)>.glass-face{border-color:var(--ui-glass-edge);box-shadow:inset 0 1px 2px var(--ui-glass-edge),inset 0 -1px 1px var(--ui-glass-rim),var(--ui-glass-shadow)}}
+.themed-workspace[data-theme] .floating-glass-toolbar{position:absolute;backdrop-filter:none;-webkit-backdrop-filter:none}
+.floating-glass-toolbar>.glass-face{z-index:0}
+.floating-glass-toolbar>.liquid-glass-button{z-index:1}
+.floating-glass-toolbar>.liquid-glass-button>.glass-face{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;border-color:transparent;box-shadow:none}
+.floating-glass-toolbar>.liquid-glass-button:is(:active,[aria-pressed=true])>.glass-face{background:var(--ui-glass-active-tint);box-shadow:inset 0 1px 1px var(--ui-glass-edge)}
+.themed-workspace .canvas-tools>span:not(.glass-face){position:relative;background:var(--ui-glass-rim)}
+.themed-workspace .header-page-picker .theme-select-trigger{border-radius:999px;background:transparent;box-shadow:none;border-color:transparent;color:var(--ui-glass-icon)}
+.header-page-picker .theme-select-trigger>.glass-button-content{display:flex;justify-content:space-between;width:100%;gap:6px}
+@media(prefers-reduced-motion:reduce){.liquid-glass-button:active>.glass-face,.liquid-glass-button:active>.glass-button-content{transform:none}}
+.themed-workspace[data-reduced-motion=true] .liquid-glass-button:active>.glass-face,.themed-workspace[data-reduced-motion=true] .liquid-glass-button:active>.glass-button-content{transform:none}
+.themed-workspace[data-theme] .floating-glass-toolbar>.glass-face{width:auto;height:auto;margin:0;background:linear-gradient(145deg,var(--ui-glass-gloss),transparent 16% 84%,var(--ui-glass-rim)),var(--ui-glass-tint)}
+@media(prefers-reduced-transparency:reduce){.themed-workspace[data-theme] :is(.glass-face,.floating-glass-toolbar>.glass-face){backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ui-surface-elevated)}}
+@media(forced-colors:active){.themed-workspace[data-theme] button.liquid-glass-button,.themed-workspace[data-theme] .floating-glass-toolbar{color:ButtonText;border:1px solid ButtonText}.themed-workspace[data-theme] :is(.glass-face,.floating-glass-toolbar>.glass-face){background:Canvas;backdrop-filter:none;box-shadow:none}}
+

@@ -1,0 +1,72 @@
+const assert=require('node:assert/strict');
+const {chooseModule}=require('./module-navigation.cjs');
+const {chromium}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({headless:true,channel:'msedge'});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});page.setDefaultTimeout(7000);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:5173/?preview=1',{waitUntil:'domcontentloaded'});await page.getByRole('main',{name:'慧学 首页'}).waitFor();await chooseModule(page,'几何与向量');
+  const root=page.getByRole('region',{name:'几何与向量工作区'}),scene=root.getByRole('region',{name:'几何画布'}),svg=scene.locator('svg.geometry-orbit');
+  const button=name=>root.getByRole('button',{name,exact:true});
+  const add=async type=>{await button('添加几何对象').click();await root.getByRole('region',{name:'选择几何对象'}).getByRole('button',{name:type,exact:true}).click();};
+  const select=async(label,value)=>{if(label==='构造工具')return require('./geometry-tool-picker.cjs').chooseGeometryTool(page,root,value);await root.getByRole('combobox',{name:label,exact:true}).click();await page.getByRole('option',{name:value,exact:true}).click();};
+  const cdp=await page.context().newCDPSession(page);
+  async function drag(handle,target){
+   const box=await handle.boundingBox(),start=[box.x+box.width/2,box.y+box.height/2];
+   const end=await svg.evaluate((svg,[x,y])=>{const [cx,cy]=svg.dataset.geometryViewCenter.split(',').map(Number),[sx,sy]=svg.dataset.geometryAxisScale.split(',').map(Number);const p=new DOMPoint((x-cx)*sx,(cy-y)*sy).matrixTransform(svg.getScreenCTM());return [p.x,p.y];},target);
+   for(let i=0;i<=8;i++)await cdp.send('Input.dispatchTouchEvent',{type:i?'touchMove':'touchStart',touchPoints:[{x:start[0]+(end[0]-start[0])*i/8,y:start[1]+(end[1]-start[1])*i/8,id:1}]});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }
+  await add('动点');
+  const input=root.getByRole('region',{name:'动点轨迹输入'});
+  await input.getByRole('textbox',{name:'轨迹方程 1',exact:true}).click();
+  await root.locator('.analysis-keyboard').waitFor();await button('完成输入').click();
+  await input.getByRole('textbox',{name:'轨迹方程 1',exact:true}).fill('y=sin(x)');
+  await button('添加轨迹输入项').click();await root.getByRole('menuitem',{name:'添加约束 / 范围',exact:true}).click();
+  await input.getByRole('textbox',{name:'轨迹约束 1',exact:true}).fill('0<=x<=2');
+  await scene.locator('[data-moving-point-handle]').waitFor();
+  await drag(scene.locator('[data-moving-point-handle]'),[4,0]);
+  const before=await scene.locator('[data-point-coordinate]').getAttribute('data-point-coordinate');
+  const numbers=before.match(/-?\d+(?:\.\d+)?/g).map(Number);assert(numbers[0]>=0&&numbers[0]<=2);assert(Math.abs(numbers[1]-Math.sin(numbers[0]))<1e-5);
+  await button('完成添加').click();
+  assert.equal(await root.locator('.geometry-object-row').count(),1);
+  for(const coordinates of ['(-3,-2)','(3,-2)']){await add('点');await root.getByRole('textbox',{name:'坐标',exact:true}).fill(coordinates);await button('完成添加').click();}
+  await button('连接').click();for(const name of ['动点 1','点 2','点 3'])await button('选取'+name).click();await button('添加图像').click();
+  const triangle=scene.locator('[data-connection-object] [data-shape]>path').first(),oldPath=await triangle.getAttribute('d');
+  const camera=await svg.getAttribute('data-geometry-view-center');
+  await drag(scene.locator('[data-moving-point-handle]'),[.3,Math.sin(.3)]);
+  assert.notEqual(await triangle.getAttribute('d'),oldPath);assert.equal(await svg.getAttribute('data-geometry-view-center'),camera);
+  const p=scene.locator('[data-point-position]').first();const at=()=>p.getAttribute('data-point-position').then(text=>text.split(',').map(Number));
+  const value=await at();assert(Math.abs(value[1]-Math.sin(value[0]))<1e-7);
+  await add('圆形');await button('完成添加').click();
+  await button('快速构造').click();await select('构造工具','动点');
+  await scene.getByRole('button',{name:'在图像中选择圆形 5',exact:true}).click();
+  assert.equal(await root.locator('.geometry-object-row').count(),6);
+  const quick=scene.locator('[data-moving-point-handle]').last();await drag(quick,[0,2]);
+  const point=scene.getByRole('button',{name:'在图像中选择动点 6',exact:true});
+  const v=(await point.getAttribute('data-point-position')).split(',').map(Number);assert(Math.abs(v[0]**2+v[1]**2-4)<1e-8);
+  await button('选择圆形 5').click();await button('修改参数').click();
+  await scene.getByRole('button',{name:'半径',exact:true}).click();
+  await scene.locator('.geometry-measurement-editor input').fill('3');await scene.locator('.geometry-measurement-editor input').press('Enter');
+  await scene.getByRole('button',{name:'保存参数',exact:true}).click();
+  const changed=(await point.getAttribute('data-point-position')).split(',').map(Number);assert(Math.abs(changed[0]**2+changed[1]**2-9)<1e-8);
+  await button('删除圆形 5').click();
+  await drag(scene.locator('[data-moving-point-handle]').last(),[-3,0]);
+  const detached=(await point.getAttribute('data-point-position')).split(',').map(Number);assert(Math.abs(detached[0]**2+detached[1]**2-9)<1e-8,'deleting the source retains its latest path');
+  await add('动点');await select('轨迹输入方式','参数方程');
+  await root.getByRole('textbox',{name:'x(t)',exact:true}).fill('a*cos(t)');await root.getByRole('textbox',{name:'y(t)',exact:true}).fill('a*sin(t)');
+  assert(await root.getByRole('group',{name:'自动参数识别'}).count()||await root.getByRole('region',{name:'自动参数识别'}).count());
+  await button('完成添加').click();
+  await page.screenshot({path:'artifacts/geometry-motion.png'});
+  await page.getByRole('combobox',{name:'选择维度'}).click();await page.getByRole('option',{name:'3D',exact:true}).click();
+  await add('动点');await input.getByRole('textbox',{name:'轨迹方程 2',exact:true}).fill('z=x+y');
+  const spatialHandle=scene.locator('[data-moving-point-handle]'),start=await spatialHandle.boundingBox();
+  for(let i=0;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{type:i?'touchMove':'touchStart',touchPoints:[{x:start.x+start.width/2+4*i,y:start.y+start.height/2+3*i,id:1}]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await button('完成添加').click();
+  const spatial=(await scene.locator('[data-point-position]').getAttribute('data-point-position')).split(',').map(Number);
+  assert(Math.abs(spatial[0]**2+spatial[1]**2-4)<1e-8);assert(Math.abs(spatial[2]-spatial[0]-spatial[1])<1e-8);
+  assert.deepEqual(errors,[]);console.log('PASS: equation/AND range input, constrained touch drag, live triangle, quick circle motion, parametric input and parameters.');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

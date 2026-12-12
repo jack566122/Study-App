@@ -1,0 +1,43 @@
+.mechanics-inventory { pointer-events: none; }
+.mechanics-workbench .mechanics-palette-item {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--slot-size);
+  width: var(--slot-size);
+  height: var(--slot-size);
+  min-height: var(--slot-size);
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--ui-graph-axis) 24%, transparent);
+  border-radius: 9px;
+  color: var(--ui-graph-curve);
+  background: color-mix(in srgb, var(--ui-surface) 34%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-highlight) 45%, transparent);
+  touch-action: none;
+  user-select: none;
+}
+.mechanics-workbench .mechanics-palette-item[aria-pressed=true] {
+  border-color: var(--ui-graph-curve);
+  box-shadow: inset 0 0 0 1px var(--ui-graph-curve);
+  background: color-mix(in srgb, var(--ui-graph-curve) 17%, var(--ui-surface));
+}
+.inventory-model { display: block; width: 100%; max-width: 34px; height: auto; overflow: visible; }
+.inventory-model:is([data-model=wall], [data-model=platform], [data-model=ramp], [data-model=arc]) { color: var(--ui-graph-axis); }
+
+.mechanics-inventory-drag-icon { position: fixed; transform: translate(-50%, -50%); z-index: 10; width: 42px; color: var(--ui-graph-curve); pointer-events: none; filter: drop-shadow(0 2px 3px #17243b30); }
+.mechanics-workbench .mechanics-header button.mechanics-primary { color: var(--ui-glass-icon); min-width: 65px; }
+@media (max-width: 680px) {
+  .mechanics-header { grid-template-columns: 36px minmax(0, 1fr) auto; padding-inline: 8px; gap: 4px; }
+  .mechanics-header .mechanics-icon-button { width: 36px; height: 36px; min-height: 36px; flex-basis: 36px; padding: 6px; }
+  .mechanics-file-actions { gap: 4px; }
+  .mechanics-playback { gap: 3px; }
+  .mechanics-workbench .mechanics-header button.mechanics-primary { min-width: 36px; width: 36px; min-height: 36px; padding: 6px; }
+  .mechanics-playback .mechanics-primary .glass-button-content > span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .mechanics-header .mechanics-playback .theme-select { flex-basis: 50px; }
+  .mechanics-workbench .mechanics-header .mechanics-playback .theme-select-trigger { min-width: 50px; min-height: 36px; padding: 6px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .mechanics-inventory .mechanics-palette, .mechanics-workbench .mechanics-palette-item { background: var(--ui-surface-elevated); backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .mechanics-workbench .mechanics-palette-item[aria-pressed=true] { outline: 2px solid Highlight; }
+}

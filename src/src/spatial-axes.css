@@ -1,0 +1,13 @@
+.spatial-axes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:1;user-select:none}
+.spatial-axes[data-enabled="false"]{display:none}
+.spatial-axes path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.spatial-axes .spatial-axis-halo{stroke:var(--ui-graph-background);stroke-width:5;opacity:.8}
+.spatial-axis-line,.spatial-axis-tip{stroke-width:1.8;opacity:.64}
+.spatial-axis-tick{stroke-width:1.35;opacity:.72}
+.spatial-axes text{fill:currentColor;font-family:var(--ui-numeric-font-family,system-ui);font-style:normal;dominant-baseline:middle;paint-order:stroke;stroke:var(--ui-graph-background);stroke-width:3.5px;stroke-linejoin:round}
+.spatial-axis-name{font-size:16px;font-weight:800;text-anchor:middle}
+.spatial-axis-number{font-size:11px;font-weight:600}
+.spatial-axis-origin{color:var(--ui-graph-axis)}.spatial-axis-origin circle{fill:currentColor}.spatial-axis-origin text{font-size:11px;font-weight:600;transform:translate(-7px,13px);text-anchor:end}
+.themed-workspace .surface-wrap .direction-gizmo g{color:var(--axis-color)!important}
+.surface-wrap .direction-gizmo line{stroke-width:2;stroke-linecap:round}
+.surface-wrap .direction-gizmo text{font-weight:750;font-size:12px;paint-order:stroke;stroke:var(--ui-graph-background);stroke-width:2.5px;stroke-linejoin:round}

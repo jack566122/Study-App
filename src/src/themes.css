@@ -1,0 +1,108 @@
+/* Three skins, one component tree. No theme-specific dimensions. */
+.themed-workspace{background:var(--ui-background);color:var(--ui-text-primary);color-scheme:light;--ui-scroll-thumb:color-mix(in srgb,var(--ui-text-secondary) 30%,transparent);--ui-scroll-track:transparent;--ui-scroll-hover:color-mix(in srgb,var(--ui-text-secondary) 50%,transparent);--ui-scroll-active:var(--ui-accent-primary)}
+.themed-workspace,.themed-workspace *{scrollbar-width:thin;scrollbar-color:var(--ui-scroll-thumb) var(--ui-scroll-track)}
+.themed-workspace ::-webkit-scrollbar{width:6px;height:6px}.themed-workspace ::-webkit-scrollbar-track{background:var(--ui-scroll-track)}.themed-workspace ::-webkit-scrollbar-thumb{background:var(--ui-scroll-thumb);border-radius:6px}.themed-workspace ::-webkit-scrollbar-thumb:hover{background:var(--ui-scroll-hover)}.themed-workspace ::-webkit-scrollbar-thumb:active{background:var(--ui-scroll-active)}
+@media(forced-colors:active){.themed-workspace,.themed-workspace *{scrollbar-color:CanvasText Canvas}}
+.themed-workspace[data-theme=cyber]{color-scheme:dark}
+.themed-workspace button{color:var(--ui-text-primary);background:var(--ui-button-background);border-color:var(--ui-border);box-shadow:var(--ui-key-shadow);transition:background .16s,box-shadow .16s,border-color .16s,color .16s,transform .17s var(--ui-animation-style)}
+.themed-workspace button:hover{color:var(--ui-accent-primary);border-color:color-mix(in srgb,var(--ui-accent-primary) 35%,var(--ui-border));background:var(--ui-button-background)}
+.themed-workspace button:active:not(:disabled){transform:translateY(1px) scale(.985);background:var(--ui-button-pressed);box-shadow:inset 0 2px 5px #20345a12}
+.themed-workspace button:disabled{opacity:.43;box-shadow:none}
+.themed-workspace button:focus-visible,.themed-workspace a:focus-visible{outline:2px solid var(--ui-accent-secondary);outline-offset:3px}
+.themed-workspace button.primary{background:var(--ui-accent-primary);border-color:transparent;color:#fff;box-shadow:0 5px 15px color-mix(in srgb,var(--ui-accent-primary) 20%,transparent)}
+.themed-workspace button.active,.themed-workspace button[aria-pressed=true]{background:var(--ui-active-background);color:var(--ui-text-primary);border-color:color-mix(in srgb,var(--ui-accent-primary) 35%,var(--ui-border))}
+.themed-workspace :is(input[type=number],input[type=text],select){background:var(--ui-surface-elevated);color:var(--ui-text-primary);border-color:var(--ui-border);box-shadow:inset 0 1px 3px #10244405}
+.themed-workspace input:focus{outline:2px solid color-mix(in srgb,var(--ui-accent-primary) 45%,transparent)}
+.themed-workspace :is(input[type=range],input[type=checkbox]){accent-color:var(--ui-accent-primary)}
+.themed-workspace :is(.topbar,.sidebar,.modal,.formula-editor,.input-dock,.tool-popover){background:var(--ui-panel-background);border-color:var(--ui-border)}
+.themed-workspace .topbar{background:var(--ui-background)}
+.themed-workspace :is(.sidebar,.modal){box-shadow:var(--ui-shadow)}
+.themed-workspace .brand{color:var(--ui-text-primary);font-weight:700}
+.themed-workspace .brand-light{color:var(--ui-accent-primary)}
+.themed-workspace :is(.workspace-menu,.top-actions button:last-child){background:var(--ui-button-background);border:1px solid color-mix(in srgb,var(--ui-border) 75%,transparent);box-shadow:var(--ui-key-shadow);color:var(--ui-text-primary)}
+.themed-workspace :is(.project-switch,.top-actions button:not(:last-child)){background:transparent;border-color:transparent;box-shadow:none;color:var(--ui-text-secondary)}
+.themed-workspace :is(.top-actions>span,.top-divider){background:var(--ui-border)}
+.themed-workspace .page-workspace-title{border-color:var(--ui-border)}
+.themed-workspace .page-workspace-title .icon-button{background:var(--ui-accent-primary);color:white;box-shadow:0 4px 12px color-mix(in srgb,var(--ui-accent-primary) 24%,transparent)}
+.themed-workspace .workspace-page-picker select{background:var(--ui-surface);color:var(--ui-text-primary);border-color:var(--ui-border)}
+.themed-workspace :is(.eyebrow,.small-label,.section-heading h3,.page-independence,.object-origin,.operation-caption,.search-range,.field-hint,.sidebar-help small,.surface-hint,.coordinate-note,.workspace-page-picker .eyebrow){color:var(--ui-text-secondary)}
+.themed-workspace :is(.sidebar-scroll,.desktop-drawer-content){scrollbar-color:var(--ui-scroll-thumb) var(--ui-scroll-track)}
+.themed-workspace .object-card{background:var(--ui-surface-elevated);border-color:var(--ui-border);box-shadow:0 2px 8px #10244804,inset 0 1px 1px color-mix(in srgb,var(--ui-highlight) 80%,transparent)}
+.themed-workspace .object-card.selected{background:var(--ui-surface-elevated);border-color:color-mix(in srgb,var(--ui-accent-primary) 27%,var(--ui-border));box-shadow:0 4px 14px color-mix(in srgb,var(--ui-accent-primary) 5%,transparent),inset 0 1px 1px var(--ui-highlight)}
+.themed-workspace :is(.object-formula,.object-more,.visibility-button){background:transparent;border-color:transparent;box-shadow:none}
+.themed-workspace .object-formula{color:var(--ui-text-primary)}
+.themed-workspace .object-more{color:var(--ui-text-secondary)}
+.themed-workspace .object-formula:hover{background:transparent;color:var(--ui-accent-primary)}
+.themed-workspace .color-dot{box-shadow:inset 0 0 0 2px var(--ui-surface-elevated)}
+.themed-workspace :is(.object-parameter,.object-actions,.function-operations,.context-section,.editor-footer,.canvas-footer,.settings-content>section,.mobile-panel-tabs){border-color:var(--ui-border)}
+.themed-workspace .object-parameter>label{color:var(--ui-text-primary)}
+.themed-workspace .add-expression{background:var(--ui-surface-elevated);border:1px solid var(--ui-border);color:var(--ui-text-secondary);box-shadow:var(--ui-key-shadow)}
+.themed-workspace .add-expression svg{color:var(--ui-accent-primary)}
+.themed-workspace :is(.function-operation-buttons button,.mode-tabs,.analysis-result,.result-card,.insight-card,.privacy-note,.sidebar-help){background:var(--ui-surface);color:var(--ui-text-secondary);border-color:var(--ui-border)}
+.themed-workspace .function-operation-buttons button:last-child{background:var(--ui-surface);color:var(--ui-accent-primary)}
+.themed-workspace :is(.analysis-result p,.math-display,.result-card strong,.region-expression,.slider-label b){color:var(--ui-text-primary)}
+.themed-workspace :is(.analysis-result small,.result-card small,.result-card>span,.insight-card p,.insight-card b,.settings-row,.settings-row small,.privacy-note,.prototype-info p,.prototype-info,.theme-settings-note,.modal-description,.project-info small,.guide-content p){color:var(--ui-text-secondary)}
+.themed-workspace :is(.tag,.slider-label b,.empty-page-icon){background:var(--ui-surface);color:var(--ui-accent-primary);border-color:var(--ui-border)}
+.themed-workspace .mobile-panel-tabs button{background:transparent;box-shadow:none;color:var(--ui-text-secondary)}
+.themed-workspace .mobile-panel-tabs button.active{color:var(--ui-accent-primary);background:transparent;border-bottom-color:var(--ui-accent-primary)}
+.themed-workspace .drawer-grip button{background:transparent;border:0;box-shadow:none}
+.themed-workspace .drawer-grip span{background:color-mix(in srgb,var(--ui-text-secondary) 27%,var(--ui-surface))}
+.themed-workspace .canvas-card,.themed-workspace .empty-3d-background{background:var(--ui-graph-background);border-color:var(--ui-border);box-shadow:none}
+.themed-workspace .canvas-label{background:color-mix(in srgb,var(--ui-surface) 88%,transparent);color:var(--ui-text-secondary);border-color:var(--ui-border);backdrop-filter:blur(8px)}
+.themed-workspace .canvas-footer{background:var(--ui-graph-background);color:var(--ui-text-secondary)}
+.themed-workspace .canvas-footer>span:nth-child(2){color:var(--ui-text-secondary)}
+.themed-workspace :is(.canvas-tools,.graph-overlay-actions button){background:color-mix(in srgb,var(--ui-surface-elevated) 92%,transparent);border-color:var(--ui-border);box-shadow:var(--ui-shadow);backdrop-filter:blur(12px)}
+.themed-workspace .canvas-tools button{background:transparent;border-color:transparent;box-shadow:none;color:var(--ui-text-secondary)}
+.themed-workspace .canvas-tools>span{background:var(--ui-border)}
+.themed-workspace .graph-overlay-actions button{color:var(--ui-text-secondary)}
+.themed-workspace :is(.coordinate-note span:last-child,.empty-page h2,.empty-page p,.example-insert>span,.loading-surface,.secondary-plot>span){color:var(--ui-text-secondary)}
+.themed-workspace .example-insert button{background:var(--ui-surface-elevated);border-color:var(--ui-border);color:var(--ui-text-primary)}
+.themed-workspace .structured-formula{background:var(--ui-surface-elevated);border-color:var(--ui-border);color:var(--ui-text-primary);box-shadow:inset 0 1px 5px #20304b04}
+.themed-workspace .structured-formula input,.themed-workspace .structured-formula input:focus,.themed-workspace .structured-formula input.formula-gap:focus{background:transparent;border:0;box-shadow:none;outline:none;color:var(--ui-text-primary);caret-color:var(--ui-accent-primary)}
+.themed-workspace .formula-fraction>span:first-child,.themed-workspace .formula-matrix{border-color:var(--ui-text-primary)}
+.themed-workspace .editor-heading-actions>button{background:var(--ui-surface);border-color:var(--ui-border);color:var(--ui-text-secondary);box-shadow:none}
+.themed-workspace :is(.input-assistance>p,.input-assistance .clear-formula,.input-assistance .exit-template,.editor-footer>span){color:var(--ui-text-secondary)}
+.themed-workspace .input-assistance :is(.clear-formula,.exit-template){background:transparent;box-shadow:none;border:0}
+.themed-workspace .function-suggestions button{background:var(--ui-surface-elevated);color:var(--ui-accent-primary);border-color:var(--ui-border);box-shadow:none}
+.themed-workspace .reference-keyboard{background:var(--ui-keyboard-background);border-color:var(--ui-border);box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ui-highlight) 50%,transparent)}
+.themed-workspace .reference-tabs.keyboard-tabs button{background:transparent;color:var(--ui-text-secondary);border-color:transparent;box-shadow:none}
+.themed-workspace .reference-tabs.keyboard-tabs button.active{background:var(--ui-active-background);color:var(--ui-text-primary);border:1px solid color-mix(in srgb,var(--ui-highlight) 40%,transparent);box-shadow:var(--ui-key-shadow)}
+.themed-workspace .reference-keys>button,.themed-workspace .reference-keys>button.template-key{background:var(--ui-keyboard-key-background);border:1px solid color-mix(in srgb,var(--ui-border) 72%,var(--ui-key-highlight));color:var(--ui-text-primary);box-shadow:var(--ui-key-shadow)}
+.themed-workspace .reference-keys>button.control-key{background:var(--ui-control-background);color:var(--ui-text-primary);border-color:var(--ui-border)}
+.themed-workspace .reference-keys>button[aria-label=确认函数]{background:var(--ui-accent-primary);color:#fff;border-color:color-mix(in srgb,var(--ui-accent-primary) 60%,var(--ui-key-highlight));box-shadow:0 4px 12px color-mix(in srgb,var(--ui-accent-primary) 22%,transparent),inset 0 1px 2px #ffffff40}
+.themed-workspace .reference-keys>button:hover{background:var(--ui-keyboard-key-background);border-color:color-mix(in srgb,var(--ui-accent-primary) 35%,var(--ui-border))}
+.themed-workspace .reference-keys>button:active{background:var(--ui-button-pressed);box-shadow:inset 0 2px 4px #20345a18}
+.themed-workspace :is(.modal-backdrop,.editor-backdrop){background:#14233a35;backdrop-filter:blur(10px)}
+.themed-workspace .dialog-heading h2{color:var(--ui-text-primary)}
+.themed-workspace .theme-option{background:var(--ui-surface-elevated);border:1px solid var(--ui-border);box-shadow:var(--ui-key-shadow);color:var(--ui-text-primary)}
+.themed-workspace .theme-option:hover{background:var(--ui-surface-elevated)}
+.themed-workspace .theme-option.chosen{border-color:var(--ui-accent-primary);box-shadow:0 0 0 1px var(--ui-accent-primary),var(--ui-key-shadow)}
+.theme-thumbnail{background:var(--ui-keyboard-background)}
+.preview-graph{background:var(--ui-graph-background);background-image:linear-gradient(var(--ui-graph-grid) 1px,transparent 1px),linear-gradient(90deg,var(--ui-graph-grid) 1px,transparent 1px);background-size:12px 12px}
+.preview-axis{stroke:var(--ui-graph-axis)}.preview-curve{stroke:var(--ui-graph-curve)}
+.preview-keys span{background:var(--ui-keyboard-key-background);box-shadow:var(--ui-key-shadow);border:1px solid var(--ui-border)}
+.preview-keys span.preview-accent{background:var(--ui-active-background)}
+.theme-option-caption small{color:var(--ui-text-secondary)}
+.theme-selection{background:var(--ui-accent-primary);color:#fff}.theme-option:not(.chosen) .theme-selection{background:var(--ui-surface);border:1px solid var(--ui-border)}
+.themed-workspace :is(.project-card,.project-icon){background:var(--ui-surface-elevated);border-color:var(--ui-border);color:var(--ui-accent-primary)}
+.themed-workspace .project-name{background:transparent;box-shadow:none;color:var(--ui-text-primary)}
+.themed-workspace .project-card-actions button{background:transparent;box-shadow:none;color:var(--ui-text-secondary)}
+.themed-workspace :is(.toast,.calculation-status){background:var(--ui-surface-elevated);border-color:var(--ui-border);color:var(--ui-text-primary);box-shadow:var(--ui-shadow)}
+.themed-workspace .toast button{box-shadow:none;background:transparent}
+.themed-workspace .guide-illustration{background:radial-gradient(ellipse,var(--ui-surface),transparent 70%);color:var(--ui-accent-primary)}
+.themed-workspace .guide-content h3{color:var(--ui-text-primary)}
+.themed-workspace .calculation-preview{color:var(--ui-accent-primary)}
+.themed-workspace .direction-gizmo g{color:var(--ui-graph-axis)!important}
+/* Cyber: precision glass and local edge light, with a quiet graph. */
+.themed-workspace[data-theme=cyber] :is(.workspace-menu,.top-actions button:last-child){border-color:#3c70ab;box-shadow:inset 0 1px 2px #83caff33,0 0 12px #258bff17}
+.themed-workspace[data-theme=cyber] :is(.sidebar,.input-dock){box-shadow:inset 0 1px 1px #70acff37,0 -5px 25px #274ff014}
+.themed-workspace[data-theme=cyber] .reference-keyboard{box-shadow:inset 0 1px 2px #76b5ff40,0 0 12px #1769b30f}
+.themed-workspace[data-theme=cyber] .reference-tabs.keyboard-tabs button.active{color:#F2F7FF;border-color:#6a9dff;box-shadow:0 0 8px #436bff66,inset 0 1px 3px #c0d5ff55}
+.themed-workspace[data-theme=cyber] button:active:not(:disabled){box-shadow:0 0 9px #00d8ff35,inset 0 1px 5px #79bdff40;border-color:#58c8ed;transform:translateY(1px)}
+.themed-workspace[data-theme=cyber] .graph-curve{filter:drop-shadow(0 0 1px #00eaff66)}
+.themed-workspace[data-theme=cyber] .brand-light{background:linear-gradient(110deg,#9b7bff,#36cbff);background-clip:text;-webkit-text-fill-color:transparent}
+.themed-workspace[data-theme=cyber] .modal-backdrop{background:#0108178c}
+.themed-workspace[data-theme=cyber] .object-card.selected{box-shadow:inset 0 1px 1px #63a9ff24,0 2px 12px #02091733}
+.themed-workspace[data-reduced-motion=true] *,.themed-workspace[data-reduced-motion=true] *::before,.themed-workspace[data-reduced-motion=true] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.themed-workspace[data-reduced-motion=true] button:active{transform:none!important}
+@media(prefers-reduced-motion:reduce){.themed-workspace *,.themed-workspace *::before,.themed-workspace *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.themed-workspace button:active{transform:none!important}}

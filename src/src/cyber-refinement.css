@@ -1,0 +1,7 @@
+/* A restrained depth pass over 0.3. Keep its vivid controls and graph materials. */
+.themed-workspace[data-theme=cyber] :is(.sidebar,.input-dock){box-shadow:inset 0 1px 0 #8acfff1c,inset 0 -1px 0 #7870d11a}
+.themed-workspace[data-theme=cyber] .object-card{box-shadow:inset 0 1px 0 #acd8ff14,0 3px 9px #0108171a}
+.themed-workspace[data-theme=cyber] .object-card.selected{border-color:color-mix(in srgb,var(--ui-accent-primary) 45%,var(--ui-border));box-shadow:inset 0 1px 0 #91ceff24,0 4px 12px #01081726}
+.themed-workspace[data-theme=cyber] .reference-keyboard{box-shadow:inset 0 1px 0 #99d1ff24,inset 0 -1px 0 #7975d81a,0 4px 12px #0108171f}
+.themed-workspace[data-theme=cyber] .structured-formula{box-shadow:inset 0 1px 0 #9fd5ff21,inset 0 -1px 0 #688ad329,0 3px 10px #01081726}
+.themed-workspace[data-theme=cyber] .structured-formula:focus-within{box-shadow:inset 0 1px 0 #a6dfff2e,0 0 0 1px #00e7ff33,0 4px 12px #01081726}

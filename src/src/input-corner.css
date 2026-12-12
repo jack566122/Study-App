@@ -1,0 +1,21 @@
+.input-corner-header{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;margin-bottom:12px}
+.input-corner-header>label,.input-corner-caption{font-size:11px;color:var(--ui-text-secondary);min-width:0}
+.input-corner-control{flex:0 1 auto;min-width:0;max-width:155px}
+.input-corner-header>.input-corner-control:only-child{margin-left:auto}
+.themed-workspace .input-corner-control .theme-select-trigger{min-width:0;width:auto;max-width:100%;min-height:28px;padding:4px 8px;font-size:11px;gap:5px;white-space:nowrap}
+.themed-workspace .input-corner-control .theme-select-trigger>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.themed-workspace .input-corner-control .theme-select-popup{left:auto;right:0;min-width:100%;max-width:calc(100vw - 48px)}
+.corner-math-field{position:relative;min-width:0;border:1px solid var(--ui-border);border-radius:12px;background:var(--ui-surface);padding:44px 10px 8px;box-sizing:border-box}
+.corner-math-field>.input-corner-header{position:absolute;top:7px;left:10px;right:10px;margin:0}
+.corner-math-field>.formula-field-display>input.math{width:100%;min-width:0;box-sizing:border-box;min-height:68px;border:0;border-radius:0;background:transparent;color:var(--ui-text-primary);padding:8px 3px;font-size:23px;font-style:normal}
+.corner-math-field>.formula-field-display>input.math:focus{outline:none}
+.corner-math-field:focus-within{outline:2px solid var(--ui-accent-primary);outline-offset:2px}
+.corner-math-field.has-corner-footer{padding-bottom:33px}
+.corner-math-footer{position:absolute;left:12px;bottom:7px;max-width:calc(100% - 24px);display:inline-flex;align-items:center}
+.corner-math-footer label{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--ui-text-secondary)}
+.themed-workspace .corner-math-footer input{width:62px;min-width:0;min-height:23px;box-sizing:border-box;padding:2px 5px;font-size:12px;border:1px solid var(--ui-border);border-radius:6px;background:transparent;color:var(--ui-text-primary)}
+.analysis-entry>.corner-math-field{margin-bottom:16px}
+.equation-entry>.input-corner-header{margin-bottom:12px}
+.calculator-entry-column .module-input-panel .corner-math-field{grid-column:1/-1}
+.calculus-inputs .module-fields:empty{display:none}
+@media(max-width:650px){.input-corner-control{max-width:140px}.corner-math-field>.formula-field-display>input.math{font-size:22px}}

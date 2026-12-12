@@ -1,0 +1,4 @@
+import { analyzeFunction,computeSeries,definiteIntegral,symbolicOperation } from './calculus';
+import {analyzePlot,transformPlot} from './plotAnalysis';
+import {calculateCalculus} from './calculusEngine';
+self.onmessage=event=>{const p=event.data;try{const result=p.operation==='calculus'?calculateCalculus(p.calculus):p.operation==='plotAnalysis'?analyzePlot(p.object,p.view,p.action,p.range):p.operation==='plotTransform'?transformPlot(p.object,p.view,p.action,p.variable,p.order):p.operation==='derivative'||p.operation==='antiderivative'?symbolicOperation(p.expression,p.operation):p.operation==='zeros'||p.operation==='extrema'?analyzeFunction(p.expression,p.operation,p.amplitude,p.range):p.operation==='integral'?definiteIntegral(p.expression,p.range[0],p.range[1],p.amplitude):computeSeries(p.expression,p.operation,p.amplitude,p.order);self.postMessage({result});}catch(e){self.postMessage({error:(e as Error).message});}};

@@ -1,0 +1,32 @@
+/* Local, OFL fonts. Shared metrics; theme changes only family and material. */
+/* Use the existing upright glyphs for punctuation inside italic native fields.
+   The italic face descriptor prevents synthetic slanting of these glyphs. */
+@font-face{font-family:'MathSpace Upright Tokens';src:url('../node_modules/@fontsource/stix-two-math/files/stix-two-math-latin-400-normal.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0020-0040,U+005B-0060,U+007B-007E,U+00B0-00B3,U+00D7,U+00F7,U+2000-206F,U+2070-209F,U+2212}
+.themed-workspace{font-family:var(--ui-ui-font-family);font-weight:var(--ui-ui-font-weight);letter-spacing:var(--ui-letter-spacing)}
+.themed-workspace :is(h1,h2,h3,.brand){font-family:var(--ui-heading-font-family)}
+.themed-workspace :is(.math,.structured-formula,.structured-formula input,.math-display,.region-expression,.example-insert button){font-family:var(--ui-math-font-family);font-style:normal;font-weight:400;font-synthesis:none}
+.themed-workspace :is(input[type=number],output,.slider-label b,.result-card strong,.canvas-card svg text){font-family:var(--ui-numeric-font-family);font-variant-numeric:tabular-nums lining-nums}
+.themed-workspace .object-formula{font-size:var(--ui-formula-font-size)}
+.themed-workspace .math-variable{font-family:Cambria,Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-synthesis:style}.math-upright{font-style:normal}
+.themed-workspace ::selection{background:var(--ui-selection-color);color:var(--ui-text-primary)}
+.themed-workspace input::placeholder{color:var(--ui-placeholder-color);opacity:.7}
+.themed-workspace .structured-formula input{caret-color:var(--ui-cursor-color);font-family:'MathSpace Upright Tokens',Cambria,Georgia,'Times New Roman',serif;font-style:italic;font-synthesis:style}
+.themed-workspace .structured-formula{background:var(--ui-panel-background);box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ui-highlight) 25%,transparent),0 2px 6px color-mix(in srgb,var(--ui-border) 20%,transparent);transition:border-color .15s,box-shadow .15s}
+.themed-workspace .structured-formula:focus-within{border-color:var(--ui-cursor-color);box-shadow:0 0 0 2px color-mix(in srgb,var(--ui-cursor-color) 13%,transparent),inset 0 1px 2px color-mix(in srgb,var(--ui-highlight) 22%,transparent)}
+.themed-workspace .structured-formula input:focus{background:transparent;box-shadow:none;outline:none;border:0}
+.themed-workspace .reference-keys button{font-family:var(--ui-math-font-family);font-style:normal;font-weight:400}
+.themed-workspace :is(.keyboard-tabs button,.letter-keys button){font-family:var(--ui-ui-font-family)}
+.themed-workspace :is(.modal,.object-actions,.calculation-status,.toast){background:var(--ui-panel-background);color:var(--ui-text-primary);border-color:var(--ui-border);box-shadow:var(--ui-shadow);backdrop-filter:blur(18px)}
+.themed-workspace .dialog-heading h2{font-size:var(--ui-title-font-size);font-weight:600}
+.themed-workspace .theme-select{position:relative;min-width:0;width:100%}
+.themed-workspace .theme-select-trigger{width:100%;min-height:34px;height:34px;padding:4px 9px;justify-content:space-between;gap:6px;font-size:var(--ui-menu-font-size);font-weight:400;box-shadow:inset 0 1px 1px color-mix(in srgb,var(--ui-highlight) 15%,transparent);background:var(--ui-panel-background);color:var(--ui-text-primary)}
+.theme-select-trigger>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.themed-workspace .theme-select-popup{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:min(280px,60dvh);overflow:auto;z-index:80;padding:5px;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-panel-background);color:var(--ui-text-primary);box-shadow:var(--ui-shadow);backdrop-filter:blur(20px);font-size:var(--ui-menu-font-size);font-family:var(--ui-ui-font-family)}
+.theme-select-popup [role=option]{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:34px;padding:7px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.theme-select-popup [role=option].highlighted{background:var(--ui-selection-color)}
+.theme-select-popup [aria-selected=true]{color:var(--ui-accent-primary);font-weight:600}
+.themed-workspace .sidebar-title{position:relative;z-index:25}
+.themed-workspace .animation-controls .theme-select{width:64px}
+@media(max-width:720px) and (orientation:portrait){.themed-workspace .header-page-picker .theme-select-trigger{width:72px;height:28px;min-height:28px;font-size:11px;padding:3px 5px}.header-page-picker .theme-select-popup{left:auto;right:0}}
+@media(prefers-reduced-motion:reduce){.themed-workspace .structured-formula{transition:none}}
+

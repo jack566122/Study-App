@@ -1,0 +1,9 @@
+// Fixed illustrations only: deliberately independent of the user's equations/parameters.
+export function EquationDiagram({kind}:{kind:'single'|'pair'|'space'|'complex'|'differential'}){
+ const names={single:'一元方程根的二维示例',pair:'二元方程几何解集示例',space:'三元方程解集的三维示例',complex:'复数解的几何表示示例',differential:'微分方程解曲线示例'};
+ return <figure className="equation-diagram"><figcaption>固定示例 · 不随输入计算</figcaption><svg viewBox="0 0 520 300" role="img" aria-label={names[kind]}>
+ {kind==='space'?<><path d="M60 235L255 280L465 210M255 280V25" className="calc-axis"/><path d="M110 165L330 80L420 185L200 260Z" className="calc-domain"/><path d="M200 65L325 120L325 265L200 210Z" className="calc-domain"/><path d="M220 125L300 210" className="calc-curve"/><text x="450" y="235">x</text><text x="65" y="260">y</text><text x="268" y="30">z</text></>:<><path d="M30 225H490M260 275V25" className="calc-axis"/><text x="475" y="247">{kind==='complex'?'Re':'x'}</text><text x="270" y="35">{kind==='complex'?'Im':'y'}</text>
+ {kind==='single'?<><path d="M105 35Q260 390 415 35" className="calc-curve"/><circle cx="168" cy="225" r="5"/><circle cx="352" cy="225" r="5"/><text x="160" y="249">−1</text><text x="349" y="249">1</text><text x="32" y="45">示例：x² − 1 = 0</text></>:kind==='pair'?<><circle cx="260" cy="160" r="95" className="calc-domain"/><path d="M90 245L425 78" className="calc-curve"/><circle cx="175" cy="202" r="5"/><circle cx="345" cy="118" r="5"/><text x="32" y="45">示例：圆与直线的交点</text></>:kind==='complex'?<><path d="M260 225L330 105M260 225L190 105" className="calc-boundary"/><circle cx="330" cy="105" r="6"/><circle cx="190" cy="105" r="6"/><text x="335" y="95">1 + i</text><text x="137" y="95">−1 + i</text><text x="32" y="45">示例点 · 非当前方程的解</text></>:<><path d="M80 60C150 210 230 221 460 225M80 115C150 216 230 223 460 225" className="calc-curve"/><circle cx="128" cy="149" r="5"/><text x="32" y="40">示例：y′ + 2y = 0 的解曲线</text></>}
+ </>}
+ </svg></figure>;
+}

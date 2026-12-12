@@ -1,0 +1,51 @@
+.ec-canvas {
+  --ec-paper: #fbfcfe;
+  --ec-ink: #28333c;
+  --ec-wire: #416976;
+  --ec-accent: #087c78;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--ec-paper);
+  color: var(--ec-ink);
+  outline: none;
+}
+.ec-canvas:focus-visible { outline: 2px solid var(--ec-accent); outline-offset: -2px; }
+.ec-canvas[data-wiring=true], .ec-terminal { cursor: crosshair; }
+.ec-grid-dot { fill: #c5d1d9; }
+.ec-wire { fill: none; color: var(--ec-wire); }
+.ec-wire-hit { fill: none; stroke: transparent; pointer-events: stroke; cursor: pointer; }
+.ec-wire-line { fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.ec-wire-selection { stroke: #19a9a6; stroke-width: 7; stroke-opacity: .24; stroke-linejoin: round; pointer-events: none; }
+.ec-flow { stroke: #008c9b; stroke-width: 3.7; stroke-linecap: round; stroke-dasharray: .1 13.9; animation: ec-flow 1s linear infinite; pointer-events: none; }
+@keyframes ec-flow { to { stroke-dashoffset: -14; } }
+.ec-body-hit, .ec-part { cursor: pointer; }
+.ec-part-selection { fill: #1ba5a318; stroke: #2d999b; stroke-dasharray: 3.2 2.5; stroke-width: .9; pointer-events: none; }
+.ec-wiper-hit { cursor: ew-resize; }
+.ec-pin-open { fill: var(--ec-paper); stroke: #69868f; stroke-width: 1.3; }
+.ec-pin-connected { fill: var(--ec-wire); stroke: var(--ec-wire); stroke-width: .8; }
+.ec-canvas text { font-family: "Segoe UI","Microsoft YaHei",sans-serif; }
+.ec-designator, .ec-measurements {
+  fill: #344b52;
+  stroke: var(--ec-paper);
+  stroke-width: 2.7px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+.ec-designator { font-size: 9.4px; font-weight: 650; letter-spacing: .09px; }
+.ec-measurements { font-size: 8.5px; font-weight: 550; fill: #3c7281; }
+.ec-wire-handle { cursor: move; }
+.ec-segment-grip, .ec-corner-grip { fill: white; stroke: var(--ec-accent); stroke-width: 1.35; vector-effect: non-scaling-stroke; }
+.ec-corner-grip { fill: #c3f4ec; }
+.ec-route-preview, .ec-marquee { pointer-events: none; }
+.ec-route-preview path { fill: none; stroke: var(--ec-accent); stroke-width: 2; stroke-dasharray: 4 3; }
+.ec-route-preview circle, .ec-marquee { fill: #0a9c9633; stroke: var(--ec-accent); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.ec-marquee { stroke-dasharray: 4 3; }

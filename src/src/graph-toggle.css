@@ -1,0 +1,13 @@
+.result-panel-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.result-panel-heading>span{grid-column:1;grid-row:1}
+.result-panel-heading>.graph-toggle{grid-column:2;grid-row:1;align-self:start;justify-self:end}
+.themed-workspace button.graph-toggle{display:inline-flex;align-items:center;min-height:32px;padding:5px 9px;font-size:11px;white-space:nowrap}
+.graph-toggle>.glass-button-content{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.themed-workspace[data-theme] button.graph-toggle.liquid-glass-button[aria-checked=true]{background:transparent;box-shadow:none;color:var(--ui-glass-icon)}
+.graph-toggle-track{position:relative;display:block;width:30px;height:18px;flex-shrink:0;border-radius:999px;background:var(--ui-border);transition:background-color 150ms ease}
+.graph-toggle-track>span{position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--ui-surface-elevated,var(--ui-surface));box-shadow:0 1px 3px #0002;transition:transform 150ms ease}
+.graph-toggle[aria-checked=true] .graph-toggle-track{background:var(--ui-accent-primary)}
+.graph-toggle[aria-checked=true] .graph-toggle-track>span{transform:translateX(12px);background:var(--ui-text-on-accent,#fff)}
+.calculus-output>.calculus-graph,.equation-output>.equation-graph,.analysis-output>.analysis-graph-panel{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.graph-toggle-track,.graph-toggle-track>span{transition:none}}
+.themed-workspace[data-reduced-motion=true] .graph-toggle-track,.themed-workspace[data-reduced-motion=true] .graph-toggle-track>span{transition:none}

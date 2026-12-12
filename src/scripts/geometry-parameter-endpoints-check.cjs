@@ -1,0 +1,74 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const {chooseModule}=require('./module-navigation.cjs');
+(async()=>{const browser=await chromium.launch({headless:true,channel:'msedge'});try{
+ const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});page.setDefaultTimeout(9000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:5173/?preview=1');await chooseModule(page,'几何与向量');
+ const root=page.getByRole('region',{name:'几何与向量工作区',exact:true});
+ await root.getByRole('button',{name:'添加几何对象',exact:true}).click();await root.getByRole('region',{name:'选择几何对象'}).getByRole('button',{name:'线段',exact:true}).click();
+ const inspector=root.getByRole('region',{name:'画布图形编辑',exact:true});await inspector.waitFor();
+ assert((await inspector.boundingBox()).width<=180);
+ assert.equal(await root.locator('.geometry-measurement-tag').count(),0);
+ const fields=root.getByRole('group',{name:'线段参数',exact:true});
+ assert.deepEqual(await fields.locator('[data-parameter]').evaluateAll(nodes=>nodes.map(n=>n.dataset.parameter)),['vertex:0','vertex:1','length:0','rotation']);
+ const label=fields.locator('[data-parameter="length:0"] .formula-field-display');await label.click();
+ await root.locator('.analysis-keyboard').waitFor();
+ const inputBox=await fields.locator('[data-parameter="length:0"]').boundingBox(),keyboardBox=await root.locator('.analysis-keyboard').boundingBox();
+ assert(inputBox.y+inputBox.height<=keyboardBox.y,'parameter input stays above the keyboard');
+ await root.getByRole('textbox',{name:'公式槽 主表达式',exact:true}).fill('5');
+ await root.getByRole('button',{name:'完成输入',exact:true}).click();
+ await page.waitForFunction(()=>Number(document.querySelector('[data-parameter="length:0"]')?.getAttribute('data-value'))===5);
+ async function drag(key,dx,dy){const box=await root.locator(`.geometry-sketch-handle[data-geometry-handle="${key}"]`).boundingBox();assert(box);await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(box.x+box.width/2+dx,box.y+box.height/2+dy,{steps:8});await page.mouse.up();}
+ const start=await fields.locator('[data-parameter="vertex:0"]').getAttribute('data-value');
+ await drag('move',-25,-22);
+ assert.notEqual(await fields.locator('[data-parameter="vertex:0"]').getAttribute('data-value'),start);
+ assert(Math.abs(Number(await fields.locator('[data-parameter="length:0"]').getAttribute('data-value'))-5)<1e-5);
+ const angle=await fields.locator('[data-parameter="rotation"]').getAttribute('data-value');
+ await drag('rotate',18,36);
+ await page.screenshot({path:'artifacts/geometry-panel-rotation-check.png'});
+ assert.notEqual(await fields.locator('[data-parameter="rotation"]').getAttribute('data-value'),angle);
+ assert(Math.abs(Number(await fields.locator('[data-parameter="length:0"]').getAttribute('data-value'))-5)<1e-5);
+ await page.screenshot({path:'artifacts/geometry-compact-add-preview.png'});
+ await inspector.getByRole('button',{name:'完成添加',exact:true}).click();
+ assert.equal(await root.locator('.geometry-object-row').count(),3);
+ await root.getByRole('button',{name:'选择A',exact:true}).waitFor();await root.getByRole('button',{name:'选择B',exact:true}).waitFor();
+ assert.equal(await root.locator('[data-point-position]').count(),2);
+ await root.getByRole('button',{name:'选择线段 1',exact:true}).click();await root.getByRole('button',{name:'编辑元素',exact:true}).click();
+ await root.locator('[data-parameter="length:0"] .formula-field-display').click();await root.locator('.analysis-keyboard').waitFor();
+ await root.getByRole('textbox',{name:'公式槽 主表达式',exact:true}).fill('7');await root.getByRole('button',{name:'完成输入',exact:true}).click();
+ await root.getByRole('button',{name:'保存编辑',exact:true}).click();
+ const points=await root.locator('[data-point-position]').evaluateAll(nodes=>nodes.map(n=>n.dataset.pointPosition.split(',').map(Number)));
+ assert(Math.abs(Math.hypot(...points[0].map((v,i)=>v-points[1][i]))-7)<1e-6);
+ for(const [type,keys] of [['圆形',['position','radius']],['椭圆',['position','majorAxis','minorAxis','rotation']],['射线',['vertex:0','rotation']]]){
+  await root.getByRole('button',{name:'添加几何对象',exact:true}).click();await root.getByRole('region',{name:'选择几何对象'}).getByRole('button',{name:type,exact:true}).click();
+  const group=root.getByRole('group',{name:`${type}参数`,exact:true});
+  assert.deepEqual(await group.locator('[data-parameter]').evaluateAll(nodes=>nodes.map(n=>n.dataset.parameter)),keys);
+  assert.equal(await root.locator('.geometry-measurement-tag,.geometry-measurement-layer').count(),0);
+  const key=type==='圆形'?'radius':type==='椭圆'?'majorAxis':'rotation',value=type==='圆形'?'3':type==='椭圆'?'8':'75';
+  const ellipseBefore=type==='椭圆'?await group.locator('[data-parameter="minorAxis"],[data-parameter="rotation"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.value)):undefined;
+  await group.locator(`[data-parameter="${key}"] .formula-field-display`).click();
+  await root.getByRole('textbox',{name:'公式槽 主表达式',exact:true}).fill(value);await root.getByRole('button',{name:'完成输入',exact:true}).click();
+  assert(Math.abs(Number(await group.locator(`[data-parameter="${key}"]`).getAttribute('data-value'))-Number(value))<1e-4);
+  if(ellipseBefore)assert.deepEqual(await group.locator('[data-parameter="minorAxis"],[data-parameter="rotation"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.value)),ellipseBefore,'editing the major axis preserves the minor axis and inclination');
+  if(type==='圆形'){
+   await group.locator('[data-parameter="radius"] .formula-field-display').click();await root.getByRole('textbox',{name:'公式槽 主表达式',exact:true}).fill('-2');await root.getByRole('button',{name:'完成输入',exact:true}).click();
+   await inspector.getByRole('button',{name:'完成添加',exact:true}).click();assert(await group.isVisible(),'invalid input cannot silently save the last valid shape');
+   await group.locator('[data-parameter="radius"] .formula-field-display').click();await root.getByRole('textbox',{name:'公式槽 主表达式',exact:true}).fill('3');await root.getByRole('button',{name:'完成输入',exact:true}).click();
+  }
+  await page.screenshot({path:`artifacts/geometry-panel-${type}.png`});
+  await inspector.getByRole('button',{name:'完成添加',exact:true}).click();
+ }
+ await root.getByRole('button',{name:'添加几何对象',exact:true}).click();await root.getByRole('region',{name:'选择几何对象'}).getByRole('button',{name:'椭圆',exact:true}).click();
+ await page.setViewportSize({width:1024,height:768});
+ const leftPanel=await root.getByRole('region',{name:'几何对象工作区',exact:true}).boundingBox(),grid=await root.locator('.geometry-compact-fields').boundingBox();
+ assert(grid.x>=leftPanel.x&&grid.x+grid.width<=leftPanel.x+leftPanel.width,'fields fit the landscape sidebar');
+ await page.screenshot({path:'artifacts/geometry-panel-landscape.png'});
+ await inspector.getByRole('button',{name:'取消添加',exact:true}).click();
+ await root.getByRole('button',{name:'添加几何对象',exact:true}).click();await root.getByRole('region',{name:'选择几何对象'}).getByRole('button',{name:'圆形',exact:true}).click();
+ await root.locator('[data-parameter="radius"] .formula-field-display').click();await root.getByRole('textbox',{name:'公式槽 主表达式',exact:true}).fill('a');
+ await root.getByRole('region',{name:'自动参数识别',exact:true}).waitFor();
+ assert((await root.getByRole('region',{name:'自动参数识别',exact:true}).innerText()).includes('识别到参数 a'),'existing symbolic parameter creation remains available');
+ await page.screenshot({path:'artifacts/geometry-segment-endpoints.png'});assert.deepEqual(errors,[]);
+ console.log('PASS compact segment/circle/ellipse/ray fields, no canvas parameter tags, inline keyboard clearance, validation, move/rotate synchronization, segment endpoint objects, saved edits, landscape layout and symbolic parameter entry.');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

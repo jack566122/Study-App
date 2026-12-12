@@ -1,0 +1,77 @@
+const {chromium}=require('playwright');
+const {chooseModule}=require('./module-navigation.cjs');
+const assert=require('node:assert/strict');
+
+(async()=>{
+ const browser=await chromium.launch({headless:true,channel:'msedge'});
+ try{
+  const context=await browser.newContext({viewport:{width:360,height:780},hasTouch:true,permissions:['clipboard-read','clipboard-write']});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.setDefaultTimeout(8000);
+  await page.goto(process.env.MATHSPACE_PREVIEW_URL??'http://localhost:5173/?preview=1');
+  await chooseModule(page,'科学计算');
+  const root=page.getByRole('region',{name:'科学计算工作区'});
+  const field=root.getByRole('textbox',{name:'公式槽 主表达式',exact:true});
+  const answer=root.getByLabel('计算结果',{exact:true});
+  const equals=root.getByRole('region',{name:'科学计算键盘'}).getByRole('button',{name:'计算',exact:true}).filter({visible:true});
+  await root.getByRole('button',{name:'角度制'}).click();
+  await field.fill('sin(30)+1/3');
+  await equals.click();
+  await answer.locator('.formula-fraction').waitFor();
+  assert.match(await answer.textContent(),/5.*6/);
+  await root.getByLabel('结果格式').selectOption('decimal');
+  await root.getByLabel('小数精度').selectOption('6');
+  assert.equal((await answer.textContent()).trim(),'0.833333');
+  await root.getByRole('button',{name:'科学计数法',exact:true}).click();
+  await answer.locator('sup').waitFor();
+  await root.getByRole('button',{name:'科学计数法',exact:true}).click();
+  await root.getByLabel('结果格式').selectOption('exact');
+  await field.fill('');
+  await root.getByRole('button',{name:'Ans',exact:true}).click();
+  await root.getByRole('button',{name:'数的平方',exact:true}).click();
+  await equals.click();
+  await page.waitForFunction(()=>document.querySelector('[aria-label="计算结果"]')?.textContent.includes('2536'));
+  await root.getByRole('button',{name:'复制结果'}).click();
+  await root.getByText('已复制',{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'25/36');
+  await root.getByRole('button',{name:'计算历史',exact:true}).click();
+  const history=root.getByRole('region',{name:'计算历史',exact:true});
+  await history.getByRole('button',{name:'编辑历史算式 sin(30)+1/3',exact:true}).click();
+  assert.equal(await field.inputValue(),'sin(30)+1/3');
+  await field.fill('sqrt(3-4i)');
+  await field.press('Enter');
+  await page.waitForFunction(()=>document.querySelector('[aria-label="计算结果"]')?.textContent.includes('2 − i'));
+  await field.fill('1/0');
+  await equals.click();
+  assert.match(await root.getByRole('alert').textContent(),/零/);
+  await page.reload();
+  await chooseModule(page,'科学计算');
+  await root.getByRole('button',{name:'计算历史',exact:true}).click();
+  assert.equal(await history.getByRole('button',{name:'编辑历史算式 sqrt(3-4i)',exact:true}).count(),1);
+  assert.deepEqual(errors,[]);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await root.getByRole('button',{name:'计算历史',exact:true}).click();
+  await page.screenshot({path:process.env.TEMP+'/mathspace-scientific-mobile.png'});
+  await page.setViewportSize({width:850,height:420});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await page.setViewportSize({width:360,height:780});
+  await root.getByRole('tab',{name:'函数键盘',exact:true}).click();
+  await root.getByRole('button',{name:'arcsinh',exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  const backgrounds=new Set();
+  for(const name of ['Neo Cyber','Slime Jelly','Modern Minimal']){
+   await page.getByRole('button',{name:'设置',exact:true}).click();
+   await page.getByRole('radio',{name,exact:true}).click();
+   await page.getByRole('button',{name:'关闭窗口',exact:true}).click();
+   backgrounds.add(await root.locator('.structured-formula').evaluate(element=>getComputedStyle(element).backgroundColor));
+  }
+  assert.equal(backgrounds.size,3);
+  await root.getByRole('tab',{name:'数字键盘',exact:true}).click();
+  await field.fill('2+3');
+  await page.getByRole('button',{name:'返回首页',exact:true}).click();
+  await chooseModule(page,'科学计算');
+  assert.equal(await field.inputValue(),'2+3');
+  console.log('Scientific calculator browser check passed: equals, DEG, precision, SCI, Ans power, clipboard, history and errors.');
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

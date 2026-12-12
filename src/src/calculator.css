@@ -1,0 +1,247 @@
+.calculator-workbench{min-height:100%;color:var(--ui-text-primary)}
+.calculator-workbench:not(.calc-page-sequence){padding-top:var(--floating-header-height);box-sizing:border-box}
+.calculator-task-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start}
+.calculator-entry-column{padding:16px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.calculator-entry-column:only-child{grid-column:1/-1;max-width:1000px;width:100%;margin:auto}
+.calculator-mode{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.calculator-mode .theme-select{min-width:140px}
+.calculator-bounds{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.calculator-bound input:not([type=range]){width:100%;min-height:40px;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-surface);color:var(--ui-text-primary);padding:8px 10px}
+.bound-presets{display:flex;gap:5px}.bound-presets button{font-size:13px;min-height:28px;padding:2px 12px;background:transparent;color:var(--ui-accent-primary);box-shadow:none}
+.calculator-fixed-value{display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--ui-text-secondary)}.calculator-fixed-value strong{font-size:16px;font-weight:400;color:var(--ui-text-primary);padding:8px 0}
+.calculator-symbolic{font-size:21px;line-height:1.8;display:block;overflow-wrap:anywhere;color:var(--ui-text-primary)}
+.sequence-preview{width:100%;border-collapse:collapse;font-size:12px;text-align:left}.sequence-preview th{font-weight:500;color:var(--ui-text-primary)}.sequence-preview td{color:var(--ui-text-secondary)}.sequence-preview :is(th,td){padding:9px 8px;border-bottom:1px solid var(--ui-border)}
+.calculator-diagram{position:relative;margin:0;min-width:0;background:var(--ui-graph-background);height:100%;min-height:420px;border-left:1px solid var(--ui-border);display:flex;align-items:center;justify-content:center;background-image:linear-gradient(to right,var(--ui-graph-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--ui-graph-grid) 1px,transparent 1px);background-size:32px 32px}
+.calculator-diagram figcaption{position:absolute;top:calc(var(--floating-header-height) + 10px);left:14px;font-size:10px;color:var(--ui-text-secondary)}
+.calculator-diagram svg{display:block;width:100%;height:auto;max-height:650px;overflow:visible;font-family:var(--ui-numeric-font-family);font-size:12px}
+.calculator-diagram text{fill:var(--ui-text-secondary)}.calc-axis{fill:none;stroke:var(--ui-graph-axis);stroke-width:1.2}.calc-curve{fill:none;stroke:var(--ui-graph-curve);stroke-width:2.5}
+.calc-area{stroke:none;fill:var(--ui-graph-curve);fill-opacity:.22}.calc-boundary{stroke:var(--ui-graph-curve);stroke-dasharray:4 4;fill:none}.calc-domain{stroke:var(--ui-accent-primary);stroke-width:1.6;fill:var(--ui-accent-primary);fill-opacity:.13}.calc-surface{fill:none;stroke:var(--ui-graph-curve);stroke-width:1.5}
+.fourier-diagrams{display:flex;flex-direction:column;width:100%;gap:12px;padding:85px 20px 20px}.fourier-diagrams>div{min-width:0;width:100%}.fourier-diagrams>div>span{font-size:12px;color:var(--ui-text-secondary)}.fourier-direction{align-self:center;font-size:22px;color:var(--ui-accent-primary)}
+.calculator-workbench:has(> .calculator-task-grid > .calculator-diagram){display:grid;grid-template-columns:minmax(320px,52%) minmax(0,48%);grid-template-rows:var(--floating-header-height) 1fr;padding-top:0}
+.calculator-workbench:has(> .calculator-task-grid > .calculator-diagram) .calculator-task-grid{display:contents}
+.calculator-workbench:has(> .calculator-task-grid > .calculator-diagram) .calculator-entry-column{grid-column:1;grid-row:2}
+.calculator-workbench:has(> .calculator-task-grid > .calculator-diagram) .calculator-diagram{grid-column:2;grid-row:1 / 3;min-height:100dvh}
+.ordinary-calculator{max-width:860px;min-height:calc(100dvh - var(--floating-header-height));margin:0 auto;padding:18px 20px;display:flex;flex-direction:column}
+.calculator-number-display{display:flex;flex-direction:column;gap:8px;text-align:right;padding:10px 16px 20px}.calculator-number-display>span{font-size:11px;color:var(--ui-text-secondary)}.calculator-number-display output{font-size:38px;line-height:1.3;overflow-wrap:anywhere}
+.ordinary-calculator>.inline-editor{flex:1;display:flex;min-height:0}.ordinary-calculator .formula-editor{display:flex;flex-direction:column;max-height:none;width:100%;padding:0;gap:8px}
+.ordinary-calculator .dialog-heading,.ordinary-calculator .editor-footer,.ordinary-calculator .calculation-preview{display:none!important}
+.ordinary-calculator .structured-formula{min-height:100px;background:var(--ui-surface);border-color:var(--ui-border)}
+.ordinary-calculator .reference-keyboard{margin-top:auto;padding:15px;border-radius:20px;background:var(--ui-keyboard-background)}
+.ordinary-calculator .reference-keys>button{min-height:52px}
+.scientific-display{position:relative;min-width:0}
+.scientific-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.scientific-controls :is(button,select),.scientific-result-meta button,.scientific-history li>button:last-child{display:inline-flex;justify-content:center;align-items:center;min-height:36px;padding:4px 9px;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-surface);color:var(--ui-text-primary);font:inherit;font-size:13px;box-shadow:none}
+.scientific-controls button[aria-pressed=true],.scientific-controls button[aria-expanded=true]{color:var(--ui-accent-primary);border-color:currentColor}
+.scientific-controls select option{background:var(--ui-surface);color:var(--ui-text-primary)}
+.scientific-calculator .calculator-number-display{min-height:128px;padding:9px 5px 12px;gap:3px}
+.scientific-calculator .calculator-number-display output{overflow-x:auto}
+.scientific-result-meta{min-height:26px;display:flex;justify-content:flex-end;align-items:center;gap:8px;overflow:auto}
+.scientific-result-meta>span[role=status]{margin-right:auto;color:var(--ui-text-secondary);font-size:12px}
+.scientific-result-meta button,.scientific-history li>button:last-child{flex:none;min-height:30px;width:32px;padding:0}
+.scientific-error{margin:8px 0;font-size:15px;overflow-wrap:anywhere}
+.scientific-display small{color:var(--ui-text-secondary);font-size:11px}
+.scientific-history{position:absolute;z-index:3;top:42px;right:0;width:min(100%,360px);max-height:min(47vh,320px);overflow:auto;padding:10px;border:1px solid var(--ui-border);border-radius:14px;background:var(--ui-surface);background-image:linear-gradient(var(--ui-surface),var(--ui-surface));box-shadow:0 10px 24px #0002}
+.scientific-history ol{padding:0;margin:0;list-style:none}
+.scientific-history li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ui-border)}
+.scientific-history li:last-child{border-bottom:0}
+.scientific-history-entry{min-width:0;flex:1;display:grid;gap:3px;text-align:left;padding:5px;border:0;background:transparent;color:var(--ui-text-primary);box-shadow:none;overflow-wrap:anywhere}
+.scientific-history-entry>strong{font-weight:500;color:var(--ui-accent-primary)}
+.scientific-calculator .reference-keys .scientific-wide-key{font-size:15px}
+.scientific-calculator .other-keys>button{font-size:clamp(12px,3.3vw,17px)}
+@media(max-width:650px){
+ .calculator-workbench:has(> .calculator-task-grid > .calculator-diagram){display:flex;flex-direction:column;padding-top:var(--floating-header-height)}
+ .calculator-workbench:has(> .calculator-task-grid > .calculator-diagram) .calculator-task-grid{display:contents}
+ .calculator-workbench:has(> .calculator-task-grid > .calculator-diagram) .calculator-diagram{order:-2;min-height:0;height:33dvh;flex-shrink:0;border-left:0;border-bottom:1px solid var(--ui-border)}
+ .calculator-diagram figcaption{top:10px;font-size:9px}.calculator-diagram svg{height:100%;max-height:none}
+ .calculator-entry-column{padding:12px;gap:12px}.calculator-task-grid{grid-template-columns:minmax(0,1fr)}
+ .fourier-diagrams{flex-direction:row;padding:35px 12px 10px;align-items:center;gap:8px}.fourier-diagrams>div{width:calc(50% - 16px)}.fourier-diagrams svg{max-height:190px}
+ .ordinary-calculator{padding:12px;min-height:calc(100dvh - var(--floating-header-height))}.calculator-number-display output{font-size:32px}.ordinary-calculator .reference-keyboard{padding:10px}.ordinary-calculator .reference-keys>button{min-height:43px}
+ .calculator-mode .theme-select{min-width:125px}.calculator-symbolic{font-size:18px}
+}
+@media(max-height:540px) and (orientation:landscape){.ordinary-calculator{display:grid;grid-template-columns:180px minmax(0,1fr);gap:12px;max-width:none;padding:10px}.ordinary-calculator .reference-keys>button{min-height:31px}.ordinary-calculator .reference-keyboard{padding:7px}.ordinary-calculator .structured-formula{min-height:48px}.ordinary-calculator .input-assistance{min-height:26px;margin:0}}
+
+.calculus-workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:16px;align-items:start}
+.calculus-inputs,.calculus-output{min-width:0}
+
+.module-host .inline-formula-keyboard .inline-editor .dialog-heading{display:flex;top:0;right:0;bottom:auto;left:auto}
+.module-host .inline-formula-keyboard .reference-tabs{padding-right:36px}
+.module-host:has(.inline-formula-keyboard){padding-bottom:var(--inline-formula-keyboard-space,0px)}
+.formula-field-editor-host{display:none;grid-area:1/1;min-width:0}
+.formula-field-editor-host:has(.inline-formula-field){display:block}
+.formula-field-display:has(.inline-formula-field)>input{visibility:hidden;pointer-events:none}
+.themed-workspace .formula-field-display :is(.inline-formula-field,.reference-keyboard-editor.formula-field-notation){width:100%;box-sizing:border-box;max-height:none;padding:0}
+.themed-workspace .formula-field-display :is(.inline-formula-field,.reference-keyboard-editor.formula-field-notation) .structured-formula{width:100%;height:auto;min-height:54px;padding:7px 10px;font-size:var(--inline-formula-size);line-height:1.15;justify-content:flex-start;box-sizing:border-box;color:var(--ui-text-primary)}
+.themed-workspace .formula-field-display .formula-field-notation.reference-keyboard-editor .structured-formula{background:transparent;border-color:transparent;box-shadow:none;overflow:hidden}
+.formula-field-notation .formula-glyphs{display:inline-block;padding-block:3px}
+.themed-workspace .formula-field-display .inline-formula-field .structured-formula input{font-size:inherit;min-height:0;padding:3px 0;color:var(--ui-text-primary)}
+.calculus-operation{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 16px}.calculus-operation>.theme-select{flex:1;min-width:145px}
+.calculus-view-tabs{display:flex;gap:6px;margin-bottom:12px}.calculus-view-tabs button{flex:1;min-height:34px;background:transparent;box-shadow:none;color:var(--ui-text-secondary);font-size:12px}.calculus-view-tabs button.active{background:var(--ui-active-background);color:var(--ui-text-primary)}
+.calculus-bound-sliders{display:flex;flex-direction:column;gap:5px;margin-top:12px}.calculus-bound-sliders>label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ui-text-secondary)}.calculus-bound-sliders input{flex:1;min-width:0}.calculus-bound-sliders button{font-size:12px;min-height:28px;padding:3px 9px;background:transparent;box-shadow:none}
+.calculus-graph{position:relative;min-height:360px;border:1px solid var(--ui-border);border-radius:16px;overflow:hidden;background:var(--ui-graph-background)}.calculus-graph-kind{font-size:11px;color:var(--ui-text-secondary);padding:12px 14px}
+.calculus-graph .calculator-diagram{min-height:340px;height:340px;border:0}.calculus-graph .calculator-diagram figcaption{top:5px}
+.calculus-no-graph{font-size:12px;line-height:1.8;color:var(--ui-text-secondary);padding:40px 20px;text-align:center}
+.calculus-feedback{font-size:11px;line-height:1.8;color:var(--ui-text-secondary);margin-top:12px}
+.calculus-result-source{font-size:11px;line-height:1.8;color:var(--ui-text-secondary);overflow-wrap:anywhere}.calculus-result-source>.math{color:var(--ui-text-primary);font-size:15px}
+.derivative-previews{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:12px}.derivative-previews li{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--ui-border);padding-top:12px}.derivative-previews strong{font-size:12px;font-weight:500;color:var(--ui-text-primary)}.derivative-previews output{font-size:19px;color:var(--ui-text-primary);overflow-wrap:anywhere}
+@media(max-width:650px){.calculus-workbench{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.calculus-operation{gap:8px;margin-top:16px}.calculus-operation>.theme-select{min-width:120px}.calculus-graph{min-height:280px}.calculus-graph .calculator-diagram{height:280px;min-height:280px}}
+
+/* Calculus reads top-to-bottom: output, source, one flat operation choice. */
+.calculus-workbench{display:flex;flex-direction:column;min-height:calc(100dvh - var(--floating-header-height));box-sizing:border-box}
+.calculus-output{display:flex;flex-direction:column;flex:1;width:100%;min-height:200px}
+.calculus-results{flex:1;min-height:155px}
+.calculus-inputs{width:100%;flex-shrink:0}
+.calculus-view-tabs{flex-shrink:0}
+.calculus-operation{margin-top:14px}
+.calculus-operation>.theme-select{width:100%}
+@media(max-width:650px){.calculus-workbench{gap:12px}.calculus-output{min-height:185px}.calculus-results{min-height:140px}}
+
+/* Results stay visible. Enabling the optional graph adds space below them. */
+.calculus-workbench .calculus-inputs input[aria-label="原始函数"]{min-height:76px;font-size:24px;line-height:1.5;padding:14px}
+.calculus-workbench .calculus-output{flex:0 0 auto;min-height:0}
+.calculus-workbench .calculus-results{flex:0 0 auto;height:clamp(112px,18dvh,180px);min-height:112px;overflow:auto}
+.calculus-workbench .calculus-results .module-panel-heading{margin-bottom:12px}
+.calculus-workbench .calculus-graph{height:clamp(220px,38dvh,440px);min-height:0}
+.calculus-workbench .calculus-graph .calculator-diagram{height:calc(100% - 40px);min-height:0}
+
+/* Live calculus uses the existing plotting engines inside the existing optional graph panel. */
+.calculus-graph{display:flex;flex-direction:column}
+.calculus-real-plot{position:relative;flex:1;min-height:180px;width:100%}
+.calculus-real-plot>.plot-host,.calculus-real-plot>.surface-wrap{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+.calculus-graph-note{flex-shrink:0;margin:0;padding:5px 12px;font-size:10px;line-height:1.6;color:var(--ui-text-secondary)}
+.calculus-workbench .calculus-results{height:auto;min-height:112px;max-height:max(180px,32dvh)}
+.calculus-empty-result{font-size:12px;color:var(--ui-text-secondary)}
+.calculus-parameters{margin-top:12px;color:var(--ui-text-secondary);font-size:11px}
+.calculus-parameters>summary{cursor:pointer;padding:5px 0}
+.calculus-parameters .module-fields{grid-template-columns:repeat(auto-fit,minmax(80px,1fr));margin-top:8px}
+.calculus-stale{color:var(--ui-text-secondary)}
+.calculus-error{color:var(--ui-text-primary);border-left:2px solid currentColor;padding-left:8px}
+@media(max-width:650px){.calculus-workbench .calculus-results{max-height:max(180px,29dvh)}.calculus-graph-note{font-size:9px}}
+
+/* Give calculus formulas the visual priority; keep the graph switch in the corner. */
+.calculus-workbench .calculus-results{position:relative}
+.calculus-workbench .calculus-results>.result-panel-heading{position:absolute;right:16px;top:16px;margin:0}
+.calculus-workbench .calculus-result-source{margin:0 0 10px;padding-right:106px;min-height:58px;line-height:1.5}
+.calculus-workbench .calculus-result-source>.math{display:block;font-size:26px;line-height:1.5;color:var(--ui-text-primary)}
+.calculus-workbench .calculus-results :is(.calculator-symbolic,.derivative-previews output){font-size:34px;line-height:1.45;color:var(--ui-text-primary)}
+.calculus-workbench .calculus-inputs input[aria-label="原始函数"]{font-size:28px}
+.calculus-workbench .calculus-stale{display:block;font-size:11px;line-height:1.5}
+@media(max-width:650px){.calculus-workbench .calculus-result-source>.math{font-size:24px}.calculus-workbench .calculus-results :is(.calculator-symbolic,.derivative-previews output){font-size:30px}}
+
+/* Definite-integral controls keep a stable footprint during touch adjustment. */
+.themed-workspace button.calculus-bounds-toggle{min-height:26px;padding:3px 8px;font-size:11px;border-radius:999px;white-space:nowrap}
+.calculus-workbench .calculus-bound-sliders input[type=range]{touch-action:none;overscroll-behavior:contain}
+.calculus-workbench .corner-formula-line{gap:8px;min-height:78px}
+.calculus-workbench .corner-expression{flex:1 1 0;min-width:0}
+.calculus-workbench .corner-expression input.math{border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-surface);min-height:56px;padding:8px 10px}
+.calculus-workbench .corner-expression input.math:focus{outline:2px solid var(--ui-accent-primary);outline-offset:1px}
+.calculus-workbench .corner-expression .formula-field-notation{padding-inline:10px}
+.calculus-workbench .integral-notation{width:30px;min-height:56px}
+.calculus-workbench .integral-notation.multiple-integral{width:44px}
+.calculus-workbench .integral-glyph{font-size:42px}
+.calculus-workbench .integral-notation.integral-with-bounds{grid-template-rows:18px 42px 18px;min-height:78px}
+.calculus-workbench .integral-notation input.integral-limit{height:18px;min-height:18px;line-height:18px;font-size:14px}
+.calculus-workbench .integral-differential{font-size:24px}
+.calculus-bound-caption{display:flex;justify-content:space-between;font-size:11px;color:var(--ui-text-secondary);margin-bottom:4px}
+.calculus-bound-caption small{font-size:10px}
+.calculus-bound-track{display:flex;align-items:center;gap:5px}
+.calculus-bound-track>input{flex:1;min-width:0}
+.calculus-workbench .calculus-bound-track>button{flex:0 0 auto;min-width:24px;min-height:26px;padding:2px 5px;font-size:12px}
+.calculus-bound-row{margin-top:5px}
+.integral-input-method{margin:12px 0}
+.integral-geometry-input{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.integral-geometry-rows{display:flex;flex-direction:column;gap:8px}
+.integral-geometry-row{display:flex;align-items:end;gap:5px;min-width:0}
+.integral-geometry-row>.module-field{flex:1;min-width:0}
+.integral-geometry-row button{padding:5px;min-width:29px;min-height:34px}
+.integral-geometry-row input{width:100%;min-width:0;font-size:18px}
+.geometry-add-row{align-self:flex-start;background:transparent;font-size:12px}
+.integral-geometry-input details{font-size:12px;color:var(--ui-text-secondary)}
+.integral-input-method{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px}
+.integral-input-method>.theme-select:last-child{margin-left:auto}
+.themed-workspace .integral-input-method .theme-select-trigger{min-height:26px;padding:3px 8px;font-size:11px;min-width:0;width:auto}
+.integral-input-method .theme-select-popup{min-width:130px}
+.integral-add-menu{position:relative;align-self:flex-start}
+.integral-add-menu>button{min-width:30px;min-height:30px;padding:5px}
+.integral-add-options{position:absolute;bottom:calc(100% + 6px);left:0;z-index:25;display:flex;flex-direction:column;min-width:140px;padding:5px;background:var(--ui-panel-background);border:1px solid var(--ui-border);border-radius:10px;box-shadow:var(--ui-shadow)}
+.integral-add-options>button{justify-content:flex-start;border:0;background:transparent;font-size:12px;white-space:nowrap}
+.calculus-workbench .integral-input-method>.theme-select{width:auto;min-width:0;flex:0 0 auto}
+.differential-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;flex:1;min-width:0;gap:8px}
+.differential-term{display:grid;grid-template-columns:12px minmax(0,1fr) 2em;align-items:center;gap:4px;min-width:0}
+.calculus-workbench .differential-term>.formula-field-display{min-width:42px;font-size:24px}
+.calculus-workbench .differential-term input{width:100%;box-sizing:border-box;min-height:52px;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-surface);color:var(--ui-text-primary);padding:7px 8px;font-size:24px}
+.differential-unit{flex-shrink:0;white-space:nowrap;font-size:22px}
+.differential-term>.differential-plus{font-size:22px}
+.calculus-workbench .integral-domain-field{margin-top:6px}
+.calculus-workbench .integral-geometry-input{margin:6px 0 12px;gap:8px}
+.calculus-workbench .input-corner-header>.theme-select,.geometry-row-heading>.theme-select{width:auto;min-width:0;flex:0 0 auto}
+.themed-workspace .calculus-workbench .input-corner-header .theme-select-trigger,.themed-workspace .geometry-row-heading .theme-select-trigger{min-height:26px;min-width:0;width:auto;padding:3px 8px;font-size:11px}
+.geometry-row-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;min-height:26px}
+.geometry-row-heading>label{font-size:11px;color:var(--ui-text-secondary)}
+.integral-geometry-input>.integral-geometry-rows:first-child>.integral-geometry-row{border:1px solid var(--ui-border);border-radius:12px;padding:7px 10px;background:var(--ui-surface)}
+.integral-geometry-input>.integral-geometry-rows:first-child .integral-geometry-row input{border:0;background:transparent;box-shadow:none;font-size:23px;min-height:52px;padding:8px 3px}
+.integral-region-box{display:flex;flex-direction:column;gap:5px;border:1px solid var(--ui-border);border-radius:12px;padding:7px 10px;background:var(--ui-surface);min-width:0}
+.integral-region-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px;margin-bottom:1px}
+.integral-region-header>span{font-size:11px;color:var(--ui-text-secondary)}
+.integral-region-header>.theme-select{width:auto;min-width:0;flex:0 0 auto}
+.themed-workspace .integral-region-header .theme-select-trigger{min-height:26px;padding:3px 8px;font-size:11px;min-width:0;width:auto}
+.calculus-workbench .integral-region-box .integral-geometry-rows{gap:5px}
+.calculus-workbench .integral-region-box .integral-geometry-row{align-items:center;gap:5px;padding:0;border:0;background:transparent}
+.calculus-workbench .integral-region-box .integral-geometry-row input{border:1px solid var(--ui-border);border-radius:8px;min-height:40px;height:40px;padding:5px 8px;font-size:20px;background:var(--ui-surface);box-shadow:none}
+.integral-region-box .integral-add-menu>button{min-height:26px;min-width:26px;padding:3px}
+
+.transform-result .calculator-symbolic {
+ color:var(--ui-text-primary);
+ font-size:clamp(20px, 3vw, 30px);
+ line-height:1.55;
+}
+.transform-result .transform-terms .equation-notation {display:block}
+.transform-convolution-inputs{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calculator-entry-column .module-input-panel .transform-convolution-inputs>.corner-math-field{grid-column:auto}
+.transform-interval{grid-column:1/-1;margin:0;padding:0;border:0;min-width:0}
+.transform-interval legend{padding:0;margin-bottom:5px;font-size:12px;color:var(--ui-text-secondary)}
+.transform-interval-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:12px}
+.transform-bound-field .module-field input{padding-inline:6px}
+@media(max-width:360px){.transform-convolution-inputs{grid-template-columns:minmax(0,1fr)}}
+.calculator-diagram.transform-diagram {align-items:flex-start;overflow:visible}
+.transform-diagram > .analysis-note {align-self:center;padding:12px}
+.transform-graphs {
+ display:grid;
+ width:min(100%, 440px);
+ padding:calc(var(--floating-header-height) + 12px) 16px 18px;
+ gap:10px;
+ color:var(--ui-text-secondary);
+ font-size:12px;
+}
+.transform-graphs > div {min-width:0}
+.transform-graphs > div > svg {max-height:200px;font-size:13px}
+.transform-graphs .theme-select {justify-self:end}
+.transform-graphs .transform-imaginary {stroke:var(--ui-accent-secondary);stroke-dasharray:5 3}
+@media (max-width:650px) {
+ .calculator-workbench:has(> .transform-task-grid > .transform-diagram) .transform-diagram {order:1;height:auto}
+ .transform-graphs {padding:12px}
+}
+
+.transform-graphs .transform-stem circle {fill:var(--ui-graph-curve)}
+
+/* Keep transform results, graph and input in one predictable reading order. */
+.calculator-task-grid.transform-task-grid{display:block}
+.transform-task-grid .transform-result{min-height:190px;box-sizing:border-box}
+.transform-task-grid .transform-result{display:flex;flex-direction:column}
+.transform-result-actions{display:flex;justify-content:flex-end;margin-top:auto;padding-top:12px}
+.calculus-workbench .calculus-results{display:flex;flex-direction:column;min-height:220px;max-height:max(300px,40dvh);overflow:hidden}
+.calculus-result-body{flex:1 1 auto;min-height:100px;overflow:auto}
+.calculus-workbench .calculus-result-actions{flex:none;justify-content:flex-end;margin-top:auto;padding-top:12px}
+.transform-task-grid .calculator-entry-column>.transform-diagram{height:auto;min-height:0;flex:none;border:1px solid var(--ui-border);border-radius:14px;overflow:hidden;background-image:none}
+.transform-task-grid .transform-graphs{padding:12px;width:100%;box-sizing:border-box}
+.transform-live-graph{position:relative;width:100%;height:320px;background:var(--ui-graph-background);overflow:hidden}
+.transform-task-grid .transform-live-graph>svg{display:block;width:100%;height:100%;max-height:none;touch-action:none;user-select:none}
+.transform-spectrum-control{position:absolute;z-index:2;left:10px;top:10px}
+.themed-workspace .transform-spectrum-control .theme-select{width:120px;min-width:120px}
+.transform-spectrum-control .theme-select-trigger>svg{width:12px;height:12px;flex:0 0 12px}
+.transform-spectrum-control{display:flex;flex-direction:column;gap:5px}
+.transform-distribution-term{display:inline;white-space:normal}
+.transform-meaning{font-size:12px;color:var(--ui-text-secondary)}
+.transform-distribution-graph-note{position:absolute;bottom:3px;left:8px;right:8px;padding:4px 7px;margin:0;font-size:10px;line-height:1.4;background:var(--ui-surface);color:var(--ui-text-secondary);border-radius:6px;pointer-events:none}
+.transform-impulse-label{font-family:var(--font-math,'STIX Two Math',serif);font-size:14px;color:var(--ui-text-primary);background:var(--ui-surface);border-radius:5px;padding:1px 3px;display:inline-block}
+.transform-viewport-tools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:7px}
+.transform-graph-status{position:absolute;bottom:5px;left:8px;right:8px;margin:0;background:var(--ui-surface);color:var(--ui-text-secondary);font-size:11px;padding:5px 8px;border-radius:7px}

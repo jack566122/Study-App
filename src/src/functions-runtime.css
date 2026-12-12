@@ -1,0 +1,13 @@
+.function-color-picker{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:5px 1px}
+.function-color-picker>div{display:flex;align-items:center;gap:7px}.function-color-picker output{font-size:10px;font-variant-numeric:tabular-nums;color:var(--ui-text-secondary)}
+.function-color-picker input[type=range]{width:100%;height:15px;appearance:none;border-radius:20px;cursor:pointer;outline-offset:4px}
+.function-color-picker input::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;background:transparent;border:3px solid var(--ui-surface);box-shadow:0 0 0 1px var(--ui-text-secondary),0 1px 4px #0003}
+.function-color-picker input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:transparent;border:3px solid var(--ui-surface);box-shadow:0 0 0 1px var(--ui-text-secondary)}
+.object-color-panel:has(.function-color-picker){display:block;padding:10px;min-height:40px}
+.plot-range-fields{display:flex;gap:9px;padding:5px 0;min-width:0}.plot-range-fields label{flex:1;min-width:0;display:grid;gap:3px;font-size:10px;color:var(--ui-text-secondary)}
+.plot-range-fields input{width:100%;min-width:0;padding:5px 7px;border:1px solid var(--ui-border);border-radius:7px;background:var(--ui-surface);color:var(--ui-text-primary);font:inherit;font-size:12px}
+.plot-input-error{color:var(--ui-text-primary);border-inline-start:2px solid var(--ui-accent-primary);font-size:12px;margin:4px 10px;padding-inline-start:8px}
+.function-analysis-output{max-height:160px;overflow:auto;font-size:11px;color:var(--ui-text-primary);padding:6px 0}.function-analysis-output small,.function-tools-preview>small{font-size:10px;color:var(--ui-text-secondary);line-height:1.6;display:block}
+.function-preview-feedback{overflow-wrap:anywhere}.plot-runtime-error{position:absolute;bottom:8px;left:12px;max-width:calc(100% - 80px);color:var(--ui-text-primary);background:var(--ui-surface);border-radius:8px;padding:7px 10px;font-size:11px;pointer-events:none}
+.surface-runtime-note{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 90px);padding:7px 10px;border-radius:12px;font-size:11px;color:var(--ui-text-primary);pointer-events:none}
+.plot-special-input .piecewise-branch{position:relative}.piecewise-branch>button{position:absolute;right:5px;top:-13px;padding:3px}
